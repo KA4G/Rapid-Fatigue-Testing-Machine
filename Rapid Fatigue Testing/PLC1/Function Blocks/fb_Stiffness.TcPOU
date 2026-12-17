@@ -1,0 +1,109 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="fb_Stiffness" Id="{04649f0a-4ec0-4965-9214-6bc02cbe2e82}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK fb_Stiffness
+
+VAR_INPUT
+	fDeltaForce		: LREAL; // Delta F, bound to fb_LoadCell, in N
+	fDeflection		: LREAL; // deflection value from worm gear in mm
+	bInTargetBand	: BOOL; // TRUE if we are in the target force band
+	
+	nBaselineAvgCycles	: UDINT := 10; // cycles to average baseline stiffness over
+	
+	bNewCycleReady	: BOOL; // new cycle ready, TRUE for one scan when a cycle finishes
+	nFailureConfirmCount	: UDINT := 5; // cycles to confirm failure over
+	iTestingStiffnessRed	: DINT; // setpoint for stiffness reduction
+	
+	bResetStiffness			: BOOL;
+END_VAR
+
+
+
+VAR_OUTPUT
+	k_redPct		: LREAL; 	// stiffness reduction in percent
+	bBaselineCapt	: BOOL; // TRUE once baseline stiffness has been capture
+	bSpecimenFailed	: BOOL; // TRUE once stiffness reduces below threshold
+END_VAR
+
+
+
+VAR
+	k_0			: LREAL; 	// baseline stiffness
+	k_cycle 	: LREAL; 	// stiffness in given cycle
+	fBaselineSum	: LREAL := 0.0; // sum for avg for baseline stiffness
+	nBaselineSampleCount	: UDINT := 0; // number of samples for avg
+	nConfirmCycles	: UDINT := 0 ; // number of confirmed failure cycles
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[
+
+// we calculate the stiffness using an assumption of linearity
+// the formula used is: k = Delta_F / deflection
+// where k is stiffness, Delta_F is the change in applied force and deflection is the displacement of the cradle
+
+// we use Delta_F to capture the full-cycle behaviour of the specimen and not just a single-point force reading
+// deflection is multiplied by 2 to take into account that the displacement across a full cycle is double
+
+IF bResetStiffness THEN
+	k_cycle					:= 0.0;
+	k_0						:= 0.0;
+	k_redPct				:= 0.0;
+	fBaselineSum			:= 0.0;
+	nBaselineSampleCount	:= 0;
+	bBaselineCapt			:= FALSE;
+	bSpecimenFailed			:= FALSE;
+	nConfirmCycles			:= 0;
+	RETURN;
+END_IF
+
+
+IF bNewCycleReady THEN //bNewCycleReady comes from the load cell FB
+	IF fDeflection > 0.0 THEN
+		k_cycle := fDeltaForce / (2 * fDeflection); // multiplying by two because the deflection is symmetrical
+
+
+		// capturing baseline stiffness
+		IF bInTargetBand AND NOT bBaselineCapt THEN
+			fBaselineSum	:= fBaselineSum + k_cycle;
+			nBaselineSampleCount := nBaselineSampleCount + 1;
+	
+			IF nBaselineSampleCount >= nBaselineAvgCycles THEN
+				k_0 := fBaselineSum / UDINT_TO_LREAL(nBaselineSampleCount);
+				bBaselineCapt := TRUE;
+			END_IF
+		
+		END_IF
+		
+		// checking for specimen failure 
+		IF bBaselineCapt AND (k_0 > 0.0) THEN
+			k_redPct := (1.0 - (k_cycle / k_0)) * 100.0;
+			
+			IF k_redPct >= DINT_TO_LREAL(iTestingStiffnessRed) THEN
+				nConfirmCycles := nConfirmCycles + 1;
+				IF nFailureConfirmCount <= nConfirmCycles THEN
+					bSpecimenFailed := TRUE;
+				END_IF
+			ELSE
+				nConfirmCycles := 0;
+			END_IF
+			
+		END_IF
+		
+	END_IF
+	
+END_IF
+
+
+
+
+
+
+
+
+
+
+]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

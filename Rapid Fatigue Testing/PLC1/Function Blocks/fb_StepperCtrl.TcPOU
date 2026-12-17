@@ -1,0 +1,379 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="fb_StepperCtrl" Id="{947c041d-9ed4-4306-9854-fbc8e030c6ad}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK fb_StepperCtrl
+VAR_INPUT
+	xEnable 		: BOOL; 	// enables drive power
+	xRun			: BOOL; 	// starts force control
+	
+// Load cell related variables
+	fTargetLoad 	: LREAL; 	// force we wish to achieve on load cell
+	fLastPeak 		: LREAL; 	// last peak from load cell
+	fLastValley		: LREAL; 	// last valley from load cell
+	fLoadDeadband 	: LREAL; 	// hysteresis band for force signal
+	
+	fDeltaForce		: LREAL;
+	
+// PI controller related variables
+	fKp 			: LREAL; 	// proportional gain K_p for controller
+	fTi				: LREAL; 	// Integral time in seconds
+	fTt				: LREAL;	// tracking time in seconds
+	fCycleTime 		: LREAL;	// cycle time for PLC in seconds, 10 ms
+	iMaxVelocity 	: INT;		// max safe velocity for stepper motor
+
+// Drive feedback from GVL_EL7047
+	xDriveReady 	: BOOL;
+	xDriveError 	: BOOL;
+	
+// Homing
+	bHomingMode			: BOOL;
+	iHomingVelocity		: INT;
+	bHomeSwitchToggle	: BOOL;	// homing switch toggle, linked to physical switch
+	bBackOffMode		: BOOL; // toggle for backing off homing switch
+	
+	bReturnMode				: BOOL; 	// toggle for return to near zero deflection after mounting specimen
+	nTargetEncDeltaReturn	: UDINT; 	// target encoder delta when returning to near zero deflection
+	
+	nEncValue 		: UDINT; 	// encoder value from stepper encoder
+	nTargetEncDelta	: UDINT;	// target encoder delta after backing off
+	
+	
+	nCycleCount		: UDINT; 	// cycle count from load cell FB
+	fTestFreq		: LREAL;	// testing frequency from HMI
+	nUpdateEvery	: INT := 2;	// the PI should update once per 2 load cycles
+	
+	fSpecThickness	: LREAL; // specimen thickness from HMI
+	
+END_VAR
+
+VAR_OUTPUT
+	
+// Drive commands to GVL_EL7047
+	xCmdEnable 		: BOOL;		// variable sent directly to EL7047's Process Data Object (PDO), i.e. in GVL_EL7047
+	iCmdVelocity	: INT;		// velocity command
+
+
+// Status outputs from function block
+	xActive 		: BOOL;
+	xInTargetBand	: BOOL; 	// true when live force is inside defined hysteresis band
+	xError			: BOOL;
+	fCurrentError	: LREAL; 	// live error
+	fLiveErrorValley	: LREAL; // live valley error
+	fLiveErrorPeak		: LREAL; // live peak error
+	bHomingDone		: BOOL;		// TRUE when homing is completed
+	bBackOffDone	: BOOL; 	// TRUE when backing off is done
+	
+	bReturnDone			: BOOL; // TRUE if the reverse back to near zero deflection has been completed
+END_VAR
+
+VAR
+	
+// Internal variables for this function block
+	fP_Term 		: LREAL;
+	fI_Term			: LREAL;
+	fRawVelocity	: LREAL;
+	fMaxVelLreal	: LREAL;
+
+
+	fI_Term_prev	: LREAL := 0.0;
+	fSatError		: LREAL;
+	fSatErrorPrev	: LREAL := 0.0;
+	fRawVelocityUnclamped	: LREAL;
+	
+
+	nHomedEncCount	: UDINT; // encoder count when homed
+	nMovedEncCount	: UDINT; // encoder counts moved during backing off
+	
+	nReverseStartCount		: UDINT; // starting encoder count before beginning reverse
+	nMovedEncCountReturn	: UDINT; // encoder counts moved during reversing back to near zero deflection
+	bReversePosLatched		: BOOL := FALSE; // TRUE if the starting point for reversing has been latched
+	
+	fbHomeRisingEdge : R_TRIG; // rising edge trigger for homing switch
+	bClearedSwitchOnce	: BOOL := FALSE; // TRUE if the motor has moved off the homing switch during the active homing cycle
+	
+	fValleyTarget	: LREAL; // target valley force, should be the opposite of peak target
+	fMeasuredMean	: LREAL;
+	fTargetMean		: LREAL;
+	
+	fTargetDelta	: LREAL;
+	
+	nCyclesSinceUpd	: DINT;		// cycles counted since last PI update
+	nCycleCountPrev	: DINT; 	// cycle count from previous PLC scan
+	fVelHold		: LREAL;	// last velocity command from controller
+	bNewCycle		: BOOL;		// TRUE when a new cycle is detected
+	fUpdateTime		: LREAL;	// seconds between PI updates
+	
+	fKpScaled		: LREAL;	// scaled Kp
+	fKpInterpolated	: LREAL; 	// interpolated Kp
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[
+
+// enable drive directly, unless it has an active error
+IF xEnable AND NOT xDriveError THEN
+	xCmdEnable := TRUE;
+ELSE
+	xCmdEnable := FALSE;
+END_IF
+
+xError := xDriveError;
+
+fValleyTarget	:= -fTargetLoad; // the valley target is the opposite of the peak target
+
+// // calculation of live force error from target peak
+// fLiveErrorPeak := fTargetLoad - fLastPeak;
+// 
+// // calculation of live force error from target valley
+// fLiveErrorValley	:= fValleyTarget - fLastValley;
+// 
+// // use whichever extreme is further from its target
+// IF ABS(fLiveErrorValley) > ABS(fLiveErrorPeak) THEN
+// 	fCurrentError	:= fLiveErrorValley;
+// ELSE
+// 	fCurrentError	:= fLiveErrorPeak;
+// END_IF
+
+
+// fMeasuredMean	:= (fLastPeak + fLastValley) / 2.0;
+// fTargetMean		:= (fTargetLoad + fValleyTarget) / 2.0; // yields a mean target of 0.0
+// 
+// fCurrentError	:= fTargetMean - fMeasuredMean;
+
+fTargetDelta	:= fTargetLoad - fValleyTarget;
+
+fCurrentError	:= fTargetDelta - fDeltaForce;
+
+bNewCycle	:= (nCycleCount <> nCycleCountPrev);
+nCycleCountPrev	:= nCycleCount;
+
+
+// safety code to command zero velocity if an error occurs
+IF (NOT xEnable) OR (NOT xDriveReady) OR xDriveError THEN
+	fP_Term := 0.0;
+	fI_Term := 0.0;
+	iCmdVelocity := 0;
+	xActive := FALSE;
+	xInTargetBand := FALSE;
+	RETURN; // RETURN tells the PLC to immediately leave the FB for the rest of the cycle, skipping all code below it
+END_IF
+
+fMaxVelLreal := INT_TO_LREAL(ABS(iMaxVelocity)); // this conversion is done to enable direct comparison between velocities
+
+// HOMING
+IF bHomingMode THEN
+	fP_Term := 0.0;
+	fI_Term := 0.0;
+	fVelHold	:= 0.0; // reset velocity hold value
+	xInTargetBand := FALSE;
+	
+	fbHomeRisingEdge(CLK := bHomeSwitchToggle);
+	
+	IF NOT bHomingDone THEN
+		
+		// if the homing switch is already pressed when starting a test, back off a bit until it is released
+		IF bHomeSwitchToggle AND NOT bClearedSwitchOnce THEN
+			xActive			:= TRUE;
+			iCmdVelocity	:= -iHomingVelocity;
+			
+		// we are clear of switch, move toward switch and stop once the switch is pressed
+		ELSIF bClearedSwitchOnce AND fbHomeRisingEdge.Q THEN
+			iCmdVelocity	:= 0;
+			xActive			:= FALSE;
+			nHomedEncCount	:= nEncValue;
+			bHomingDone		:= TRUE;
+			bClearedSwitchOnce	:= FALSE;
+			
+		// if the switch is not currently toggled we set to TRUE so we record that the switch has been cleared
+		// as soon as the worm gear backs off the switch, IF NOT is no longer FALSE and the "cleared switch" is set to TRUE
+		ELSE
+			IF NOT bHomeSwitchToggle THEN
+				bClearedSwitchOnce	:= TRUE;
+			END_IF
+			
+			// switch not activated yet, keep turning the motor
+			xActive		:= TRUE;
+			IF iHomingVelocity > ABS(iMaxVelocity) THEN
+				iCmdVelocity 	:= ABS(iMaxVelocity);
+			ELSIF iHomingVelocity < -ABS(iMaxVelocity) THEN
+				iCmdVelocity	:= -ABS(iMaxVelocity);
+			ELSE
+				iCmdVelocity	:= iHomingVelocity;
+			END_IF
+			
+		END_IF
+	
+		// homing switch activated, immediately stop the motor
+// 		IF bHomeSwitchToggle THEN
+// 			iCmdVelocity 		:= 0;
+// 			xActive				:= FALSE;
+// 			nHomedEncCount		:= nEncValue; // set the homed encoder count to the current encoder value
+// 			bHomingDone			:= TRUE;
+// 		ELSE
+// 			// switch not activated yet, keep turning the motor
+// 			xActive				:= TRUE;
+// 			bHomingDone			:= FALSE;
+// 			IF iHomingVelocity > ABS(iMaxVelocity) THEN
+// 				iCmdVelocity 	:= ABS(iMaxVelocity);
+// 			ELSIF iHomingVelocity < -ABS(iMaxVelocity) THEN
+// 				iCmdVelocity	:= -ABS(iMaxVelocity);
+// 			ELSE
+// 				iCmdVelocity	:= iHomingVelocity;
+// 			END_IF
+// 		END_IF
+		
+	ELSE
+		iCmdVelocity	:= 0;
+		xActive			:= FALSE;
+	END_IF
+	
+	RETURN; //skips all the PI-controller code below
+	
+ELSE
+	bHomingDone			:= FALSE;
+	bClearedSwitchOnce	:= FALSE;
+	fbHomeRisingEdge(CLK := FALSE);
+END_IF
+
+
+// IF bReturnMode THEN
+// 	fP_Term := 0.0;
+// 	fI_Term := 0.0;
+// 	xInTargetBand := FALSE;
+// 	
+// 	IF NOT bReversePosLatched THEN
+// 		nReverseStartCount		:= nEncValue;
+// 		bReversePosLatched		:= TRUE;
+// 	END_IF
+// 	
+// 	nMovedEncCountReturn	:= DINT_TO_UDINT(ABS(UDINT_TO_DINT(nEncValue) - UDINT_TO_DINT(nReverseStartCount)));
+// 	
+// 	IF nMovedEncCountReturn < nTargetEncDeltaReturn THEN
+// 		xActive			:= TRUE;
+// 		iCmdVelocity	:= iHomingVelocity;
+// 	ELSE
+// 		iCmdVelocity	:= 0;
+// 		xActive			:= FALSE;
+// 		bReturnDone		:= TRUE;
+// 	END_IF
+// 	
+// 	RETURN; // skips all the PI-controller code below
+// 	
+// ELSE
+// 	bReturnDone			:= FALSE;
+// 	bReversePosLatched	:= FALSE;
+// END_IF
+
+// BACKING OFF THE HOMING SWITCH TO ENSURE WE HAVE DEFLECTION WHEN HOMING THE MAIN AXIS
+
+IF bBackOffMode THEN
+	fP_Term := 0.0;
+	fI_Term := 0.0;
+	xInTargetBand := FALSE;
+
+	nMovedEncCount	:= DINT_TO_UDINT(ABS(UDINT_TO_DINT(nEncValue) - UDINT_TO_DINT(nHomedEncCount))); // converting to prevent rollover errors
+
+	IF nMovedEncCount < nTargetEncDelta THEN
+		xActive			:= TRUE;
+		iCmdVelocity	:= -iHomingVelocity;
+	ELSE
+		iCmdVelocity	:= 0;
+		xActive			:= FALSE;
+		bBackOffDone	:= TRUE;
+	END_IF
+
+	RETURN; // skips all the PI-controller code below
+
+ELSE
+	bBackOffDone	:= FALSE;
+END_IF
+
+
+
+IF fSpecThickness <> 1.0 THEN
+	IF fSpecThickness > 1.0 THEN
+		fKpInterpolated		:= fKp - 269*(fSpecThickness - 1.0); // interpolation function for fKp between 1.0 and 2.0 mm
+	ELSIF fSpecThickness < 1.0 THEN
+		fKpInterpolated		:= fKp;
+	END_IF
+ELSE
+	fKpInterpolated			:= fKp;
+END_IF
+
+
+IF fTestFreq > 0.1 THEN
+	fUpdateTime	:= INT_TO_LREAL(nUpdateEvery) / fTestFreq;
+END_IF
+
+fKpScaled	:= fKpInterpolated / fUpdateTime; // scaling Kp wrt. testing frequency
+
+
+IF NOT xRun THEN
+	fP_Term := 0.0;
+	fI_Term := 0.0;
+	fI_Term_prev := 0.0;
+	iCmdVelocity := 0;
+	xActive := FALSE;
+	xInTargetBand := FALSE;
+	RETURN; // RETURN tells the PLC to immediately leave the FB for the rest of the cycle, skipping all code below it
+END_IF
+
+xActive := TRUE;
+
+// stops the motor if we land within the hysteresis band
+IF ABS(fCurrentError) <= fLoadDeadband THEN
+	iCmdVelocity 	:= 0;		// we set velocity command to zero
+	fI_Term 		:= 0.0; 	// prevents motor from kicking on exit from band
+	fI_Term_prev	:= 0.0;		// reset the previous term variable to zero
+	xInTargetBand 	:= TRUE; 	// we are within our band so we set it TRUE
+	
+ELSE
+	xInTargetBand := FALSE;
+	
+	IF bNewCycle THEN
+		nCyclesSinceUpd	:= nCyclesSinceUpd + 1;
+	END_IF
+	
+	IF nCyclesSinceUpd >= nUpdateEvery THEN
+		nCyclesSinceUpd		:= 0;
+		
+		// proportional term
+		fP_Term := fKpScaled * fCurrentError;
+	
+		// integral term
+		IF fTi > 0.0 AND fTt > 0.0 THEN
+			fI_Term		:= fI_Term_prev + ((fUpdateTime / fTi) * fCurrentError) + ((fUpdateTime / fTt) * fSatErrorPrev);
+		ELSE
+			fI_Term := 0.0; // the integral term is disabled when fTi = 0
+		END_IF
+
+		// unclamped raw velocity command for the stepper
+		fRawVelocityUnclamped	:= fP_Term + fI_Term;
+	
+		// clamping the velocity command
+		fRawVelocity 	:= LREAL_TO_INT(LIMIT(-fMaxVelLreal, fRawVelocityUnclamped, fMaxVelLreal));
+	
+		// saturation error is given by v_n^sat = v_n - v_n^u
+		fSatError		:= fRawVelocity - fRawVelocityUnclamped;
+	
+		// defining previous terms
+		fI_Term_prev	:= fI_Term;
+		fSatErrorPrev	:= fSatError;
+	
+		fVelHold		:= fRawVelocity;
+	
+	END_IF
+	
+	// final velocity command for stepper motor
+	iCmdVelocity	:= LREAL_TO_INT(fVelHold);
+	
+END_IF
+
+
+
+
+
+]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

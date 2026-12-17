@@ -1,0 +1,13 @@
+{
+    "enableBackup": false,
+    "historizedSymbolList": {
+        "ADS.PLC1.MAIN.machineLoadCell.fActualLoad": {
+            "interval": "PT0.01S",
+            "maxEntries": 10000000,
+            "recordingEnabled": true,
+            "rowLimit": 100000
+        }
+    },
+    "inMemory": false,
+    "maxBackups": 1
+}

@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <GVL Name="GVL_Safety" Id="{67ec6d80-cb38-4d67-88ca-a150bbf663fe}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+VAR_GLOBAL
+	bEmergencyStopBtn		AT %I*	:BOOL; // emergency stop button
+	bSafetySwitch		 	AT %I*	:BOOL; // switch for controlling if the protective guard is lowered
+END_VAR]]></Declaration>
+  </GVL>
+</TcPlcObject>

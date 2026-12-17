@@ -1,0 +1,21 @@
+# Visual Studio / XAE Shell temporary & build folders
+.vs/
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+
+# TwinCAT backup & generated files
+*.bak
+*.orig
+*.tpy
+*.tclrs
+*.compiled-library
+*.compileinfo
+LineIDs.dbg
+LineIDs.dbg.bak
+
+# Only ignore *.tmc and *.tmcRefac for plain PLC projects without
+# TwinCAT C++, shared TMC types, or standalone PLC events stored in TMC
+*.tmc
+*.tmcRefac

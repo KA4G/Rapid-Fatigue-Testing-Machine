@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <GVL Name="GVL_MainMotor" Id="{91792723-bf13-43fc-a0ec-7375c48381e9}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+VAR_GLOBAL
+	
+	// HOMING
+	nProxSensorRaw	 	AT %I* 	: INT; // homing sensor for main axis
+	bProxSensorError	AT %I* 	: BOOL; // error flag for proximity sensor
+	bCamLatch					: BOOL; // latches the calibration cam trigger
+	
+	bMainHomeSensor				: BOOL; // homing sensor for main axis
+
+	rMainAcceleration		: REAL := 20;
+	rMainDeceleration		: REAL := 30;
+	rMainHome				: REAL := 0;
+	
+	fActualTorqueRaw	AT %I*	: REAL; // actual torque reading from motor in N*m
+	fAvgTorque					: LREAL := 0.0;
+	fTorqueAlpha				: LREAL := 0.05; // alpha smoothing, between 0.0 and 1.0
+	
+END_VAR]]></Declaration>
+  </GVL>
+</TcPlcObject>

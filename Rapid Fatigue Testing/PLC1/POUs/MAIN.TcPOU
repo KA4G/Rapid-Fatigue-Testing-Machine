@@ -1,0 +1,1001 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="MAIN" Id="{af2b04f3-def6-47f4-b779-20f1e931a92c}" SpecialFunc="None">
+    <Declaration><![CDATA[PROGRAM MAIN
+VAR
+	iHeartbeat : DINT;
+	bHeartbeatcheck : BOOL;
+
+	// MAIN MOTOR
+	
+	AxisADJ		: AXIS_REF;
+	AxisMain	: AXIS_REF;
+
+	McResetMain			: MC_Reset;
+	McHomingMain		: MC_Home;
+	McJoggingMain		: MC_Jog;
+	McPowerMain			: MC_Power;
+	McReadStatusMain	: MC_ReadStatus;
+	McMoveVelocityMain 	: MC_MoveVelocity;
+	McHaltMain			: MC_Halt;
+	
+	// STATE MACHINE
+	iState 				: DINT; 	// state of state machine
+	sStateDesc 			: STRING; 	// description of state, used to display on HMI
+	sStateErrorDesc		: STRING;	// description of error encountered in iState
+	sAbortReasonDesc 	: STRING; 	// description of reason for aborting test 
+	
+	// TEST AND TEST COMPLETION
+	bTestDone 	: BOOL := FALSE; 	// turns TRUE when the test is complete
+	bTestAbort	: BOOL := FALSE;	// TRUE if test is aborted
+	bRunTest	: BOOL;				// TRUE if test should run
+	
+	// SAFETY, ALARMS AND WARNINGS
+	bOverloadAlarm 		: BOOL; // load exceeds maximum value HH
+	bOverloadWarn 		: BOOL; // load exceeds warning value H
+	bEStopBtnPress		: BOOL; // emergency stop button pressed
+	bSafetySwitchPress	: BOOL; // safety switch pressed
+	bIgnoreSafetySwitch	: BOOL := TRUE; // TRUE when the switch can be safely ignored
+	
+	// STEPPER MOTOR
+	fbForceStepperCtrl 	: fb_StepperCtrl;
+	
+	// LOAD CELL
+	machineLoadCell 	: fb_LoadCell; 	// local instance of the function block
+	fCurrentForce 		: LREAL;		// live force reading from load cell
+	bResetCounter		: BOOL;			// reset cycle counter
+	bCounting			: BOOL;			// TRUE when we should be counting cycles
+	fRunningForceAvg	: LREAL;
+	bClearTare			: BOOL;			// TRUE if the stored tare should be reset
+	bCountResetSuccess	: BOOL;
+	
+	// STIFFNESS
+	stiffnessCalc 	: fb_Stiffness;
+	bResetStiffness	: BOOL; // TRUE if stiffness values should reset
+	
+	// DEFLECTION
+	fbDeflection 	: fb_StepperDeflection;
+	fWormAngle		: LREAL; // current worm gear angle
+	
+	// IR SENSOR 
+	IRSensor			:fb_InfraredSensor;
+	bSpecimenOverheated	: BOOL; // TRUE if specimen becomes too hot
+	bInitIRSensor		: BOOL; // TRUE when the starting temperature should be captured
+	bIRSensorError		: BOOL; // TRUE if the IR sensor caps out
+	bClearStoredTemp	: BOOL; // TRUE if the stored starting temperature should be cleared
+
+	// DATA LOGGING
+	fbDataLogger 	: FB_CTRL_LOG_DATA;
+	stParams    	: ST_CTRL_LOG_DATA_PARAMS;
+	arData      	: ARRAY[1..10] OF LREAL;
+    eMode       	: E_CTRL_MODE := eCTRL_MODE_PASSIVE;
+    bInitLog       	: BOOL := TRUE;
+	bStartLog		: BOOL := FALSE; // toggle TRUE when test is started
+	fbLocalTime		: FB_LocalSystemTime := (bEnable := TRUE, dwCycle := 1); // function block for local timestamp
+	sTimestamp		: STRING(30); // string to store timestamp
+	bLogInitialized	: BOOL;
+
+
+	fbDataLogging	: fb_DataLogger;
+	sUniqueFileName	: T_MaxString;
+	fbLogTimer		: TON;
+	bTriggerPulse	: BOOL; // trigger variable for data logging
+
+
+	// HOMING - Stepper Motor
+	bHomingActive		: BOOL := FALSE; // TRUE if homing should begin
+	bHomeSwitchPressed	: BOOL; // home switch pressed, normalized
+	fbHomeSwitchAbort	: R_TRIG;
+	bDoBackOffStepper	: BOOL := FALSE; // TRUE if backing off should begin
+	bDoReturnStepper	: BOOL := FALSE; // TRUE if stepper should return to near-zero deflection
+	
+	
+	// HOMING - Main Motor
+	bMainAxisHomed		: BOOL;	// TRUE when main axis is homed
+	bMainAxisHomeError	: BOOL; // TRUE if an error occurs during homing
+	bExecMainHome		: BOOL; // TRUE when the main axis should home
+	MainHomingOptions	: ST_HomingOptions;
+
+	// VELOCITY - Main Motor
+	bExecMainMoveVel	: BOOL; // TRUE when the main axis should run at speed
+	bMainAxisMoveError	: BOOL; // TRUE if an error occurs during MoveVel
+	bMainAxisUpToSpeed	: BOOL; // TRUE when main axis up to speed
+
+	// POWER - Main Motor
+	bMainPowerEnable	: BOOL; // TRUE when the main motor should receive power
+	bMainPowerError		: BOOL; // TRUE if an error occurs
+	bMainPowerStatus	: BOOL; //
+	
+	// HALT - Main Motor
+	bMainAxisHalt		: BOOL; // TRUE when main motor should halt
+	bMainAxisHalted		: BOOL; // TRUE when halt is done
+
+	// RESET - Main Motor
+	bMainAxisReset		: BOOL; // TRUE when main axis should reset
+	bMainAxisResetDone	: BOOL; // TRUE when main axis is done resetting
+	bMainAxisResetError	: BOOL; // TRUE if an error occurs during reset
+
+	// HOLDING BRAKE - Main Motor
+	fbBrakeMain			: FB_BrakeControl; // local instance of the BrakeControl function block
+	bExecBrake			: BOOL; // TRUE when the holding brake should be toggled
+	eTargetBrakeMode	: E_BrakeMode := E_BrakeMode.eBrakeMode_Automatic; // the default brake mode is defined as automatic
+	bBrakeBusySeen		: BOOL; // TRUE when the busy flag has been set to TRUE before dropping back to FALSE
+	bBrakeError			: BOOL; // TRUE if an error occurs on the holding brake
+
+	// HMI
+	bStartTestBtn		: BOOL;
+	bStopTestBtn		: BOOL;
+	bResetErrorsBtn		: BOOL;
+	
+	bSpecMountBtn		: BOOL; // TRUE when first spec. mount button is pressed
+	bSpecMountConfBtn	: BOOL; // TRUE when confirm button is pressed
+	bSpecMountLidOpen	: BOOL; // TRUE if the specimen is confirmed mounted while the enclosure is open
+	bSpecimenMounted	: BOOL; // TRUE when specimen is confirmed mounted
+	bShowSpecPopUp		: BOOL;
+	bShowRemovePopUp	: BOOL; // TRUE when pop-up to remove specimen should be shown
+	bSpecRemovedBtn		: BOOL; // TRUE when button pressed
+	
+	bShowTestAbortedPopUp	: BOOL; // TRUE when the pop-up for the test being aborted should show
+	bConfirmAbortedBtn		: BOOL; // TRUE when button to close Test Aborted pop-up is pressed
+	
+	// STATE HISTORY (TEMPORARY)
+	aStateHistory		: ARRAY[1..10] OF DINT;
+	iPrevState			: DINT := -1;
+	k					: INT;
+	
+	
+	
+END_VAR
+
+
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[// inverting TRUE/FALSE from switches
+bHomeSwitchPressed 	:= NOT GVL_StepperCtrl.bHomingSwitch;
+bEStopBtnPress		:= NOT GVL_Safety.bEmergencyStopBtn;
+bSafetySwitchPress	:= GVL_Safety.bSafetySwitch; // remember to invert after switch has been mounted
+
+
+// HMI PROGRAM
+prg_HMI();
+
+
+
+// GLOBAL STOP CAPTURING
+IF bStopTestBtn OR bEStopBtnPress OR (NOT bSafetySwitchPress AND NOT bIgnoreSafetySwitch) THEN
+	bTestAbort			:= TRUE;
+	iState				:= 900; 	// go to aborting state
+	
+	IF bStopTestBtn THEN
+		sAbortReasonDesc	:= 'Test aborted by user.';
+	ELSIF bEStopBtnPress THEN
+		sAbortReasonDesc	:= 'Emergency stop button pressed.';
+	ELSIF (NOT bSafetySwitchPress AND NOT bIgnoreSafetySwitch) THEN
+		sAbortReasonDesc	:= 'Enclosure safety switch not pressed.';
+	END_IF
+	
+	bStopTestBtn		:= FALSE; 	// resetting the HMI command
+	bHomingActive		:= FALSE;	// stop any active homing movement
+	bDoBackOffStepper	:= FALSE;	// stop any active backing off movement
+	bRunTest			:= FALSE;	// stop signal to run test
+END_IF
+
+
+IF iState <> iPrevState THEN
+	FOR k := 10 TO 2 BY -1 DO
+		aStateHistory[k] := aStateHistory[k - 1];
+	END_FOR
+	aStateHistory[1] 	:= iState;
+	iPrevState			:= iState;
+END_IF
+
+AxisMain.ReadStatus(); // read current status from Main Axis
+
+CASE iState OF
+	
+	0: // IDLE STATE, waiting for HMI Start button press
+	sStateDesc := 'Idle... (0)';
+	
+	// preparing for rising edges in later iStates
+	bExecMainHome		:= FALSE;
+	bExecMainMoveVel	:= FALSE;
+	bMainAxisHalt		:= FALSE;
+	bMainAxisReset		:= FALSE;
+	
+	bMainPowerEnable	:= FALSE;
+	
+	bHomingActive			:= FALSE;
+	bDoBackOffStepper		:= FALSE;
+	bDoReturnStepper		:= FALSE;
+	
+	bRunTest				:= FALSE;
+	
+	bSpecimenMounted		:= FALSE;
+	
+	bCounting				:= FALSE; // do not count cycles
+	bClearStoredTemp		:= TRUE; 	// reset stored starting temperature
+	bResetStiffness			:= TRUE;
+	
+	bIgnoreSafetySwitch		:= TRUE; // safety switch can be ignored in idle state
+	
+	bInitIRSensor	:= FALSE;
+	
+	bLogInitialized	:= FALSE;
+	bStartLog		:= FALSE;
+	
+	bShowSpecPopUp	:= FALSE;
+	
+	bClearTare		:= TRUE;
+	
+	IF NOT bCountResetSuccess THEN
+		bResetCounter	:= TRUE;
+	ELSE
+		bResetCounter	:= FALSE;
+	END_IF
+	
+	
+	IF bConfirmAbortedBtn THEN
+		bConfirmAbortedBtn		:= FALSE; // toggle button off
+		bShowTestAbortedPopUp	:= FALSE; // stop showing the pop-up for Aborted Test
+	END_IF
+	
+	IF bStartTestBtn AND GVL_HMI.bParamsValid THEN
+		bStartTestBtn		:= FALSE;
+		bClearStoredTemp	:= FALSE;	// stop sending signal to reset stored temperature
+		bIgnoreSafetySwitch	:= FALSE;
+		bResetStiffness		:= FALSE;
+		bClearTare			:= FALSE;
+		IF AxisMain.Status.Error THEN
+			iState 			:= 1;
+		ELSIF GVL_EL7047.xStmError OR fbForceStepperCtrl.xError THEN
+			iState			:= 2;
+		ELSE
+			iState			:= 10;
+		END_IF
+	END_IF
+
+
+
+	1: // RESET MAIN AXIS
+	sStateDesc := 'Resetting Main Axis... (1)';
+	
+	bMainPowerEnable	:= FALSE;
+	bExecMainHome		:= FALSE;
+	bExecMainMoveVel	:= FALSE;
+	bMainAxisHalt		:= FALSE;
+	
+	// pulsing MC_Reset
+	bMainAxisReset		:= TRUE;
+	
+	IF bMainAxisResetDone AND NOT AxisMain.Status.Error THEN
+		bMainAxisReset		:= FALSE;
+		
+		IF GVL_EL7047.xStmError OR fbForceStepperCtrl.xError THEN
+			iState		:= 2; // move to resetting the stepper motor
+		ELSE
+			iState		:= 10; // go to iState 10 if reset complete and no error on stepper motor
+		END_IF
+
+	ELSIF bMainAxisResetError OR (bMainAxisResetDone AND AxisMain.Status.Error) THEN
+		bMainAxisReset		:= FALSE;
+		iState				:= 999; // go to error state if error occurs
+		sStateErrorDesc		:= 'Error encountered during Main Axis Reset';
+	END_IF
+	
+	
+	2: // RESET STEPPER MOTOR
+	sStateDesc := 'Resetting Stepper Motor... (2)';
+	
+	bMainPowerEnable	:= FALSE;
+	bExecMainHome		:= FALSE;
+	bExecMainMoveVel	:= FALSE;
+	bMainAxisHalt		:= FALSE;
+	bMainAxisReset		:= FALSE;
+	
+	// give signal to reset errors on EL7047
+	GVL_StepperCtrl.xReset		:= TRUE;
+	
+	IF NOT GVL_EL7047.xStmError AND NOT fbForceStepperCtrl.xError THEN
+		GVL_StepperCtrl.xReset 	:= FALSE;
+		iState					:= 10;
+	END_IF
+	
+	
+	10: // RELEASING HOLDING BRAKE ON MAIN MOTOR
+	sStateDesc := 'Releasing holding brake on AM8031... (10)';
+	
+	bMainPowerEnable		:= FALSE; // power on the motor must be turned off when releasing the brake
+	
+	eTargetBrakeMode		:= E_BrakeMode.eBrakeMode_Unlock; // unlocks the holding brake
+	
+	bExecBrake				:= TRUE;
+	
+	IF fbBrakeMain.Busy THEN
+		bBrakeBusySeen		:= TRUE;
+	END_IF
+	
+	IF bBrakeBusySeen AND NOT fbBrakeMain.Busy AND NOT bBrakeError THEN
+		bExecBrake		:= FALSE;
+		bBrakeBusySeen	:= FALSE;
+		iState			:= 11; // go to homing state for stepper motor
+	ELSIF bBrakeError THEN
+		bExecBrake		:= FALSE;
+		bBrakeBusySeen	:= FALSE;
+		iState			:= 999; // if an error occurs, go to error state
+		sStateErrorDesc	:= 'Failed to unlock AM8031 brake';
+	END_IF
+	
+	
+	11: // STEPPER MOTOR HOMING
+	sStateDesc := 'Homing worm gear... (11)';
+	
+	bHomingActive 	:= TRUE; // stepper bypasses PI-terms and begins homing
+	bDoBackOffStepper	:= FALSE;
+	
+	GVL_StepperCtrl.xEnable		:= TRUE;
+	bRunTest					:= FALSE;
+
+	// check if the stepper motor is done homing
+	IF fbForceStepperCtrl.bHomingDone AND fbDeflection.bIsHomed THEN
+		bHomingActive		:= FALSE;
+		iState				:= 12; // move to backing off
+	END_IF
+	
+	
+	12: // BACKING STEPPER MOTOR OFF OF HOMING SWITCH
+	sStateDesc := 'Backing off homing switch... (12)';
+	
+	bDoBackOffStepper	:= TRUE; // stepper bypasses PI-terms and begins backing off homing switch
+	
+	GVL_StepperCtrl.xEnable		:= TRUE;
+	bRunTest					:= FALSE;
+	
+	// check if the stepper motor is done backing off
+	IF fbForceStepperCtrl.bBackOffDone THEN
+		bDoBackOffStepper		:= FALSE;
+		iState					:= 13; // move to reactivating the holding brake
+	END_IF
+	
+	
+	
+	
+	13: // REACTIVATING HOLDING BRAKE ON MAIN MOTOR
+	sStateDesc := 'Reactivating holding brake on AM8031... (13)';
+	
+	eTargetBrakeMode	:= E_BrakeMode.eBrakeMode_Automatic; // go back to automatic brake mode
+	
+	bExecBrake			:= TRUE;
+	
+	IF fbBrakeMain.Busy THEN
+		bBrakeBusySeen	:= TRUE;
+	END_IF
+	
+	IF bBrakeBusySeen AND NOT fbBrakeMain.Busy AND NOT bBrakeError THEN
+		bExecBrake		:= FALSE;
+		bBrakeBusySeen	:= FALSE;
+		iState			:= 15; // go to homing of main motor
+	ELSIF bBrakeError THEN
+		bExecBrake		:= FALSE;
+		bBrakeBusySeen	:= FALSE;
+		iState			:= 999; // if an error occurs, go to error state
+		sStateErrorDesc	:= 'Failed to reactivate automatic brake mode.';
+	END_IF
+	
+	
+	15: // MAIN MOTOR HOMING
+	sStateDesc := 'Homing main axis... (15)';
+	
+	bMainPowerEnable		:= TRUE;
+	
+	IF McPowerMain.Status THEN
+		bExecMainHome		:= TRUE; // execute homing
+	END_IF
+
+	// we latch bCamLatch as TRUE as soon as the proximity sensor is triggered and release it once the axis stops moving or homing ends
+	IF bExecMainHome THEN
+			IF GVL_MainMotor.bMainHomeSensor THEN
+				GVL_MainMotor.bCamLatch		:= TRUE;
+			END_IF
+			// we check if the sensor was triggered earlier, if the motor is backing off the sensor and if the sensor is no longer seeing the cam
+			IF GVL_MainMotor.bCamLatch AND AxisMain.Status.NegativeDirection AND NOT GVL_MainMotor.bMainHomeSensor THEN
+				GVL_MainMotor.bCamLatch		:= FALSE;
+			END_IF
+	ELSE
+		GVL_MainMotor.bCamLatch				:= FALSE;
+	END_IF
+
+
+	// motor moves at prescribed velocity until it hits the calibration cam
+	IF bMainAxisHomed THEN
+		bExecMainHome		:= FALSE;
+		iState				:= 16;
+	ELSIF bMainAxisHomeError THEN
+		bExecMainHome		:= FALSE;
+		iState				:= 999;
+		sStateErrorDesc		:= 'Error encountered during homing of Main Axis...';
+	END_IF
+
+
+
+	16: // MANUAL SPECIMEN MOUNTING
+	sStateDesc := 'Awaiting test specimen mounting... (16)';
+	
+	bMainPowerEnable		:= FALSE; // no power for the main motor when operator is interacting with machine
+	
+	bHomingActive			:= FALSE;
+	
+	bDoBackOffStepper		:= FALSE;
+	
+	bRunTest				:= FALSE;
+	
+	bIgnoreSafetySwitch		:= TRUE; // safety switch can be ignored in this state
+	
+	bShowSpecPopUp			:= TRUE; // show the pop-up on the HMI
+	
+	IF bSpecMountBtn THEN
+		IF NOT bSafetySwitchPress THEN
+			bSpecMountLidOpen	:= TRUE; // the enclosure is still open, send warning to HMI
+		ELSIF bSpecMountConfBtn AND bSafetySwitchPress THEN
+			bSpecMountLidOpen	:= FALSE; // specimen is mounted and enclosure is not open
+			bSpecimenMounted	:= TRUE; // the specimen is now mounted
+			bSpecMountBtn		:= FALSE;
+			bSpecMountConfBtn	:= FALSE; // clear both buttons
+			bShowSpecPopUp		:= FALSE; // disable pop-up on the HMI
+			bIgnoreSafetySwitch	:= FALSE;
+			iState 				:= 17;
+		END_IF
+		
+// 		IF bSpecMountConfBtn THEN
+// 			bSpecimenMounted	:= TRUE; // the specimen is now mounted
+// 			bSpecMountBtn		:= FALSE;
+// 			bSpecMountConfBtn	:= FALSE; // clear both buttons
+// 			bShowSpecPopUp		:= FALSE; // disable pop-up on the HMI
+// 			bIgnoreSafetySwitch	:= FALSE;
+// 			iState 				:= 17;
+// 		END_IF
+	END_IF
+
+
+	17: // LOAD CELL TARING
+	sStateDesc := 'Taring Load Cell... (17)';
+	
+	bMainPowerEnable	:= FALSE;
+	
+	bHomingActive			:= FALSE;
+	
+	bDoBackOffStepper		:= FALSE;
+	
+	bRunTest				:= FALSE;
+	
+	bIgnoreSafetySwitch		:= FALSE;
+	
+	IF bSpecimenMounted THEN
+		GVL_LoadCell.bDoTare := TRUE; // rising edge for tare command
+	END_IF
+
+	IF ABS(fCurrentForce) < 0.1 THEN //checks if force becomes small and goes to next iState
+		GVL_LoadCell.bDoTare := FALSE;
+		iState := 20;
+	END_IF
+	
+	
+// 	18: // RETURN STEPPER MOTOR TO ZERO DEFLECTION
+// 	sStateDesc := 'Returning to Near-Zero Deflection... (18)';
+// 	
+// 	bDoReturnStepper	:= TRUE; // stepper bypasses PI-terms and begins returning to near homing switch
+// 	
+// 	GVL_StepperCtrl.xEnable		:= TRUE;
+// 	bRunTest					:= FALSE;
+// 	
+// 	bMainPowerEnable	:= FALSE;
+// 	
+// 	bHomingActive			:= FALSE;
+// 	
+// 	bDoBackOffStepper		:= FALSE;
+// 	
+// 	bRunTest				:= FALSE;
+// 	
+// 	bIgnoreSafetySwitch		:= FALSE;
+// 	
+// 	// check if the stepper motor is done backing off
+// 	IF fbForceStepperCtrl.bReturnDone THEN
+// 		bDoReturnStepper		:= FALSE;
+// 		iState					:= 20; // move to reactivating the holding brake
+// 	END_IF
+	
+	
+	
+	20: // MAIN AXIS RAMP-UP
+	sStateDesc := 'Ramping Up Velocity... (20)';
+	
+	bMainPowerEnable	:= TRUE;
+	bMainAxisReset		:= FALSE;
+	
+	bHomingActive		:= FALSE;
+	bDoBackOffStepper	:= FALSE;
+	
+	bRunTest			:= FALSE;
+	
+	bInitIRSensor	:= TRUE; // initialize IR temperature sensor
+	
+	IF NOT bLogInitialized THEN
+		bInitLog		:= TRUE; // initialize data logging parameters
+		bLogInitialized	:= TRUE; // set TRUE so we only trigger bInitLog once
+	END_IF
+	
+	// command to begin moving at prescribed velocity
+	
+	IF bMainPowerStatus THEN
+		bExecMainMoveVel	:= TRUE;
+	END_IF
+	
+	IF bMainAxisUpToSpeed THEN
+		iState		:= 30;
+	ELSIF bMainAxisMoveError OR bMainPowerError THEN
+		bExecMainMoveVel	:= FALSE;
+		iState		:= 999; // go to error state
+		sStateErrorDesc		:= 'Error encountered during Main Axis Move or Main Axis Power-up...';
+	END_IF
+	
+	
+	
+	30: // TEST RUNNING
+	sStateDesc := 'Test in Progress... (30)';
+	
+	bHomingActive	:= FALSE;
+	bDoBackOffStepper	:= FALSE;
+	bDoReturnStepper	:= FALSE;
+	bRunTest		:= TRUE;
+	
+	GVL_StepperCtrl.xEnable		:= TRUE; // enable the stepper motor
+	GVL_StepperCtrl.xAutoRun	:= TRUE; // starts running PI-control loop
+	
+	bStartLog		:= TRUE; // start logging data
+	
+	bCounting		:= TRUE; // start counting cycles
+	
+	bInitIRSensor	:= TRUE;
+	
+	// calculation of EMA torque on the main motor. Formula used: T_new = T_old + alpha * (T_curr - T_old) = alpha * T_curr + (1 - alpha) * T_old
+	GVL_MainMotor.fAvgTorque := GVL_MainMotor.fAvgTorque + GVL_MainMotor.fTorqueAlpha * (GVL_MainMotor.fActualTorqueRaw - GVL_MainMotor.fAvgTorque);
+	
+	// test is done if either the specimen fails or the max no. of cycles is reached
+	IF stiffnessCalc.bSpecimenFailed OR machineLoadCell.nCycleCount >= GVL_Limits.iMaxCycleCount THEN
+		bTestDone		:= TRUE;
+			
+		iState 			:= 40;
+	ELSIF fbHomeSwitchAbort.Q AND bRunTest THEN
+		iState 				:= 900; // abort test if switch rising edge is detected during active test
+		sAbortReasonDesc	:= 'Homing switch pressed during active test.';
+	ELSIF bSpecimenOverheated AND bRunTest THEN
+		iState				:= 900; // abort test if specimen temperature becomes too high
+		sAbortReasonDesc	:= 'Specimen overheated during test.';
+	ELSIF fWormAngle >= GVL_Limits.fMaxWormAngleDeg AND bRunTest THEN
+		iState				:= 900; // abort test if worm gear angle becomes too high
+		sAbortReasonDesc	:= 'Worm gear exceeded maximum angle during test.';
+// 	ELSIF fRunningForceAvg < GVL_Limits.fRunningAvgFLimit AND bRunTest THEN
+// 		iState				:= 900; // abort test if running average becomes too low
+// 		sAbortReasonDesc	:= 'Specimen break detected (running avg. of force too low).';
+	END_IF
+	
+	
+	
+	40: // STOPPING TEST
+	sStateDesc := 'Stopping Test... (40)';
+	
+	bStartLog		:= FALSE; // save and close the data file
+	bCounting		:= FALSE; // do not count cycles
+	
+	IF bTestDone THEN
+		bExecMainMoveVel		:= FALSE;
+		bMainAxisHalt			:= TRUE;
+		
+		GVL_StepperCtrl.xAutoRun	:= FALSE; // stops running PI-control loop
+		GVL_StepperCtrl.xEnable		:= FALSE; // disable the stepper motor
+	ELSE
+		iState := 999; // if we somehow end up in iState 40 without the test being done, throw an error	
+		sStateErrorDesc		:= 'Error - ended up in iState 40 without test being completed...';
+	END_IF
+	
+	IF bMainAxisHalted THEN
+		bMainAxisHalt		:= FALSE;
+		iState				:= 50;
+	END_IF
+	
+	
+	
+	50: // TEST COMPLETED
+	sStateDesc := 'Test Completed! (50)';
+	
+	// ensuring the motor stops at an angle where the specimen may be removed
+	IF McPowerMain.Status THEN
+		bExecMainHome		:= TRUE; // execute homing
+	END_IF
+
+	// motor moves at prescribed velocity until it hits the calibration cam
+	IF bMainAxisHomed THEN
+		bExecMainHome		:= FALSE;
+		iState				:= 100;
+	ELSIF bMainAxisHomeError THEN
+		bExecMainHome		:= FALSE;
+		iState				:= 999;
+		sStateErrorDesc		:= 'Error encountered during homing of Main Axis...';
+	END_IF
+	
+
+	
+	100: // SPECIMEN REMOVAL
+	sStateDesc := 'Please remove specimen... (100)';
+	bMainPowerEnable	:= FALSE; // disable the main axis
+	
+	bIgnoreSafetySwitch		:= TRUE; // safety switch can be ignored in this state
+	
+	bShowRemovePopUp		:= TRUE; // show pop-up to remove specimen
+
+	IF bSpecRemovedBtn THEN
+		bSpecRemovedBtn		:= FALSE;
+		bShowRemovePopUp	:= FALSE;
+		bSpecimenMounted	:= FALSE; // specimen is no longer mounted
+		bIgnoreSafetySwitch	:= FALSE;
+		iState				:= 0; // return to idle state when specimen has been removed
+	END_IF
+
+
+	
+	900: // ABORT TEST
+	sStateDesc := 'Aborting Test... (900)';
+	
+	bRunTest			:= FALSE;
+	
+	bStartLog		:= FALSE; // save and close the data file
+	bLogInitialized	:= FALSE;
+	bCounting		:= FALSE; // do not count cycles
+	
+	// IR temperature sensor
+	bSpecimenOverheated	:= FALSE; // clear specimen overheat flag
+	
+	// halt axis safely
+	bMainPowerEnable	:= TRUE; // keeping power on while decelerating
+	bMainAxisHalt		:= TRUE;
+	
+	bBrakeBusySeen		:= FALSE;
+	
+	// stepper motor
+	GVL_StepperCtrl.xAutoRun	:= FALSE; // stop running PI-control loop
+	GVL_StepperCtrl.xEnable		:= FALSE; // disable the stepper motor
+
+	// prepare for rising edge upon startup
+	bExecMainHome		:= FALSE;
+	bExecMainMoveVel	:= FALSE;
+	
+	bShowTestAbortedPopUp	:= TRUE; // show pop-up with reason for test abort
+
+	IF (bMainAxisHalted OR AxisMain.Status.Error OR AxisMain.Status.NotMoving) AND (ABS(AxisMain.NcToPlc.ActVelo) < 0.001) THEN
+		bMainAxisHalt	:= FALSE;
+		iState			:= 0; // go to idle state when halt is complete
+	END_IF
+	
+	
+
+	999: // ERROR STATE
+	sStateDesc				:= 'Error!';
+	bExecMainHome			:= FALSE;
+	bExecMainMoveVel		:= FALSE;
+	bMainAxisHalt			:= TRUE; // halt the motor
+	
+	bCounting		:= FALSE; // do not count cycles
+	
+	bBrakeBusySeen	:= FALSE;
+	
+	// disable stepper motor
+	bHomingActive				:= FALSE;
+	bDoBackOffStepper			:= FALSE;
+	bDoReturnStepper			:= FALSE;
+	GVL_StepperCtrl.xAutoRun	:= FALSE;
+	GVL_StepperCtrl.xEnable		:= FALSE;
+	
+	IF bResetErrorsBtn THEN
+		bMainAxisReset		:= TRUE;
+		bResetErrorsBtn		:= FALSE;
+	END_IF
+	
+	
+	IF bMainAxisReset AND bMainAxisResetDone THEN
+		bResetErrorsBtn		:= FALSE;
+		bMainAxisReset		:= FALSE;
+		iState				:= 0; // return to idle state if reset is completed succesfully
+	END_IF
+
+END_CASE
+
+fbHomeSwitchAbort(CLK := bHomeSwitchPressed);
+
+AxisMain.Status.ErrorID;
+
+// LOAD CELL
+machineLoadCell(
+	// INPUTS TO FUNCTION BLOCK
+	fHysteresisBand 	:= GVL_Limits.fLoadDeadband,
+	fAlphaFilter 		:= GVL_Limits.fAlphaFilter,
+	iMaxCapacity 		:= GVL_Limits.iMaxCapacity,
+	fC_Nom 				:= GVL_Limits.fC_Nom,
+	fUDiff 				:= DINT_TO_LREAL(GVL_LoadCell.nTerminalUDiff),
+	fURef 				:= DINT_TO_LREAL(GVL_LoadCell.nTerminalURef),
+	bEnable 			:= NOT GVL_LoadCell.bTerminalError, 	//enables load cell calculations if no error
+	bTare 				:= GVL_LoadCell.bDoTare, 
+	bResetCount			:= bResetCounter,
+	bStartCount			:= bCounting,
+	bClearTare			:= bClearTare,
+	
+	fRunningAvgPeak		=> fRunningForceAvg,
+	bResetSuccess		=> bCountResetSuccess
+);
+
+fCurrentForce := machineLoadCell.fActualLoad; //shows the current load acting on the load cell
+
+
+// DEFLECTION FUNCTION BLOCK, homing controlled from MAIN using bHomingActive
+fbDeflection(
+	nEncValue 				:= GVL_EL7047.xEncValue,
+	bHomeSwitchToggle 		:= bHomeSwitchPressed,
+	fTotalCountPerRev		:= GVL_Limits.iCountsPerWormRev,
+	fMaxAngleDeg			:= GVL_Limits.fMaxWormAngleDeg,
+	bEnableHoming			:= bHomingActive,
+	fMaxDeflection			:= GVL_Limits.fMaxDeflectionPos,
+	fCrankAngleDeg			=> fWormAngle,
+);
+
+// reset bind
+GVL_EL7047.xReset 	:= GVL_StepperCtrl.xReset;
+
+// STEPPER MOTOR CONTROL FUNCTION BLOCK
+fbForceStepperCtrl(
+	xEnable			:= GVL_StepperCtrl.xEnable,
+	xRun			:= GVL_StepperCtrl.xAutoRun,
+	
+	fTargetLoad		:= GVL_HMI.iTestingForceSetPoint,
+	fLastPeak 		:= machineLoadCell.fLastPeak,
+	fLastValley		:= machineLoadCell.fLastValley,
+	fLoadDeadband	:= GVL_Limits.fLoadDeadband,
+	fDeltaForce		:= machineLoadCell.fDeltaForce,
+	
+	fKp				:= GVL_StepperCtrl.fKp,
+	fTi				:= GVL_StepperCtrl.fTi,
+	fTt				:= GVL_StepperCtrl.fTt,
+	fCycleTime		:= GVL_StepperCtrl.fCycleTime,
+	iMaxVelocity	:= GVL_StepperCtrl.iMaxVelocity,
+	
+	xDriveReady		:= GVL_EL7047.xReady,
+	xDriveError		:= GVL_EL7047.xStmError,
+	
+	bHomingMode		:= bHomingActive, 	
+	bHomeSwitchToggle	:= bHomeSwitchPressed,
+	iHomingVelocity		:= GVL_StepperCtrl.iHomingVelocity,
+	
+	nEncValue		:= GVL_EL7047.xEncValue,
+	nTargetEncDelta	:= GVL_StepperCtrl.nBackOffDelta,
+	bBackOffMode	:= bDoBackOffStepper,
+	
+	bReturnMode		:= bDoReturnStepper,
+	nTargetEncDeltaReturn := GVL_StepperCtrl.nReturnDelta,
+	
+	nCycleCount		:= machineLoadCell.nCycleCount,
+	fTestFreq		:= GVL_HMI.fTestingFreqSetPoint,
+	
+	fSpecThickness	:= GVL_HMI.fDesSpecThickness,
+	
+	// outputs to EL7047 PDOs and GVL_StepperCtrl status
+	xCmdEnable 		=> GVL_EL7047.xEnable,
+	iCmdVelocity	=> GVL_EL7047.iVelocity,
+	
+	xActive			=> GVL_StepperCtrl.xActive,
+	xInTargetBand	=> GVL_StepperCtrl.xInTargetBand,
+	xError			=> GVL_StepperCtrl.xError,
+	fCurrentError 	=> GVL_StepperCtrl.fCurrentError
+	
+);
+
+// fresh velocity command readback
+GVL_StepperCtrl.iCmdVelocity	:= fbForceStepperCtrl.iCmdVelocity;
+
+
+// STIFFNESS CALCULATION FUNCTION BLOCK
+stiffnessCalc(
+	bNewCycleReady 			:= machineLoadCell.bNewCycleReady,
+	bInTargetBand 			:= fbForceStepperCtrl.xInTargetBand,
+	fDeltaForce				:= machineLoadCell.fDeltaForce,
+	iTestingStiffnessRed	:= GVL_HMI.iTestingStiffnessRed,
+	fDeflection				:= fbDeflection.fDeflection,
+	bResetStiffness			:= bResetStiffness
+);
+
+
+// IR SENSOR FUNCTION BLOCK
+IRSensor(
+	iRawTempValue	:= GVL_IRSensor.iIRRawValue,
+	iMinRawCountIR	:= GVL_Limits.iMinRawCountIR,
+	iMaxRawCountIR	:= GVL_Limits.iMaxRawCountIR,
+	rMinTempSensor	:= GVL_Limits.rMinTempSensor,
+	rMaxTempSensor	:= GVL_Limits.rMaxTempSensor,
+	rMaxAllowedTemp	:= LREAL_TO_REAL(GVL_HMI.fMaxSpecTempSetPoint),
+	bHardwareError	:= GVL_IRSensor.bIRHardwareAlarm,
+	bTestRunning	:= bRunTest,
+	bIRInitialized	:= bInitIRSensor,
+	bClearStartTemp	:= bClearStoredTemp,
+	
+	bSpecOverheated	=> bSpecimenOverheated,
+	bIRError		=> bIRSensorError
+);
+
+
+// MAIN AXIS FUNCTION BLOCKS
+
+McPowerMain(
+	Axis			:= AxisMain,
+	Enable			:= bMainPowerEnable AND (iState <> 999), // shuts off power on error or if the global enable is toggled
+	Enable_Positive	:= TRUE,
+	Enable_Negative	:= TRUE,
+	Error			=> bMainPowerError,
+	Status			=> bMainPowerStatus
+);
+
+McResetMain(
+	Axis			:= AxisMain,
+	Execute			:= bMainAxisReset,
+	Done			=> bMainAxisResetDone,
+	Error			=> bMainAxisResetError
+);
+
+// check if the proximity sensor for homing of main axis is triggered
+IF GVL_MainMotor.nProxSensorRaw < 3000 THEN
+	GVL_MainMotor.bMainHomeSensor		:= TRUE;
+ELSIF GVL_MainMotor.nProxSensorRaw > 10000 THEN
+	GVL_MainMotor.bMainHomeSensor		:= FALSE;
+END_IF
+
+// setting homing velocities for Main motor
+MainHomingOptions.SyncVelocity		:= 0.1; // velocity in Hz
+MainHomingOptions.SearchVelocity	:= 0.1; // velocity in Hz
+
+McHomingMain(
+	Axis 			:= AxisMain, 
+	Execute 		:= bExecMainHome,
+	Position 		:= REAL_TO_LREAL(GVL_MainMotor.rMainHome),
+	HomingMode 		:= MC_DefaultHoming,
+	bCalibrationCam	:= GVL_MainMotor.bCamLatch,
+	Options			:= MainHomingOptions,
+	Done 			=> bMainAxisHomed,
+	Error			=> bMainAxisHomeError
+);	
+
+
+
+McMoveVelocityMain(
+	Axis			:= AxisMain,
+	Execute			:= bExecMainMoveVel,
+	Velocity 		:= GVL_HMI.fTestingFreqSetPoint,
+	Acceleration 	:= REAL_TO_LREAL(GVL_MainMotor.rMainAcceleration),
+	Deceleration 	:= REAL_TO_LREAL(GVL_MainMotor.rMainDeceleration),
+	Direction		:= MC_Positive_Direction,		
+	InVelocity		=> bMainAxisUpToSpeed,
+	Error			=> bMainAxisMoveError
+);
+
+McHaltMain(
+	Axis			:= AxisMain,
+	Execute			:= bMainAxisHalt,
+	Deceleration	:= REAL_TO_LREAL(GVL_MainMotor.rMainDeceleration),
+	Done			=> bMainAxisHalted
+);
+
+fbBrakeMain(
+	Axis			:= AxisMain,
+	Execute			:= bExecBrake,
+	Mode			:= eTargetBrakeMode,
+	Error			=> bBrakeError
+);
+
+// If axis has an error and we are not actively resetting, force back to state 0
+IF AxisMain.Status.Error AND (iState <> 0) AND (iState <> 1) AND (iState <> 999) THEN
+    iState := 0; 
+END_IF
+
+fbLocalTime(); // call every cycle so the clock stays up to date
+
+// DATA LOGGING
+// IF bInitLog AND fbLocalTime.bValid THEN
+// 	// slicing the first 19 chars of the string off
+// 	sTimestamp						:= LEFT(SYSTEMTIME_TO_STRING(fbLocalTime.systemTime), 19);
+// 	
+// 	// replacing the first ':' with '-'
+// 	sTimestamp						:= REPLACE(sTimestamp, '-', 1, 14); // FAT32 formatting does not like colons in file names
+// 	
+// 	// replacing the second ':' with '-'
+// 	sTimestamp						:= REPLACE(sTimestamp, '-', 1, 17);
+// 	
+// 	// concatenating the timestamp with the file path and name
+//  	stParams.sFileName				:= CONCAT(CONCAT('/mnt/usb/FatigueTestData_', sTimestamp), '.csv');
+// 	//stParams.sFileName				:= '/tmp/test.csv';
+// 
+// 	stParams.sNetId                	:= ''; 	// left empty so it uses the local NetId of our CX9240
+// 	
+// 	stParams.nNumberOfColumns 		:= 4;
+// 	stParams.bWriteTimeStamps		:= TRUE;
+// 	stParams.bWriteColumnHeadings	:= TRUE;
+// 	stParams.arColumnHeadings[2]	:= 'Force [N]';
+// 	stParams.arColumnHeadings[3]	:= 'Stiffness Reduction [%]';
+// 	stParams.arColumnHeadings[4]	:= 'Cycle no.';
+// 	
+// 	stParams.tTaskCycleTime			:= T#10MS;		// PLC cycle time
+// 	stParams.tLogCycleTime			:= T#20MS;		// logging rate
+// 	stParams.tFileOperationTimeout	:= T#5S;		// timeout limit
+// 	stParams.bAppendData			:= FALSE;
+// 	
+// 	eMode							:= eCTRL_MODE_IDLE;		// set to IDLE so we get the transition from IDLE to ACTIVE
+// 	bInitLog						:= FALSE;
+// 	
+// ELSIF bStartLog THEN
+// 	eMode	:= eCTRL_MODE_ACTIVE;
+// ELSE
+// 	eMode	:= eCTRL_MODE_PASSIVE; // closes the .csv file if bStartLog is FALSE
+// END_IF
+
+
+
+
+IF bInitLog AND fbLocalTime.bValid THEN
+	// slicing the first 19 chars of the string off
+	sTimestamp						:= LEFT(SYSTEMTIME_TO_STRING(fbLocalTime.systemTime), 19);
+	
+	// replacing the first ':' with '-'
+	sTimestamp						:= REPLACE(sTimestamp, '-', 1, 14); // FAT32 formatting does not like colons in file names
+	
+	// replacing the second ':' with '-'
+	sTimestamp						:= REPLACE(sTimestamp, '-', 1, 17);
+	
+	sUniqueFileName		:= CONCAT(CONCAT('/mnt/usb/RealShit_1mm_', sTimestamp), '.csv');
+END_IF
+
+// mapping variables to be logged into the data array
+// column [1] is automatically assigned as the elapsed time
+// arData[2] 	:= machineLoadCell.fActualLoad;
+// arData[3]	:= stiffnessCalc.k_redPct;
+// arData[4]	:= machineLoadCell.nCycleCount;
+// 
+// fbDataLogger(
+// 	eMode 		:= eMode,
+// 	fLogData 	:= arData,
+// 	stParams 	:= stParams
+// );
+// 
+// fbDataLogger.bError;
+// fbDataLogger.eErrorId;
+	
+// fbLogTimer(
+// 	IN	:= bStartLog AND fbDataLogging.bFileIsOpen AND NOT fbDataLogging.bBusy,
+// 	PT	:= T#0MS
+// );
+// 
+// bTriggerPulse	:= fbLogTimer.Q;
+// 
+// // resetting the timer right after rising edge
+// IF fbLogTimer.Q THEN
+// 	fbLogTimer(IN := FALSE);
+// END_IF
+
+fbDataLogging(
+	sFileName		:= sUniqueFileName,
+	bDataLogEnable	:= bStartLog OR fbDataLogging.bBusy,
+	bLoggingTrigger	:= bStartLog AND fbDataLogging.bFileIsOpen,
+	
+	fForceN			:= machineLoadCell.fActualLoad,
+	fStiffRedPct	:= stiffnessCalc.k_redPct,
+	nCycleCount		:= machineLoadCell.nCycleCount
+	
+);
+
+
+]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

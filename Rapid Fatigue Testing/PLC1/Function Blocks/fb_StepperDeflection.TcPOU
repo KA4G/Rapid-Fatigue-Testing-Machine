@@ -1,0 +1,121 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="fb_StepperDeflection" Id="{4aeccbff-75db-4758-a0a7-b5791dfffbac}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK fb_StepperDeflection
+
+VAR_INPUT
+	nEncValue 			: UDINT; 	// encoder value from stepper encoder
+	
+	bHomeSwitchToggle	: BOOL;		// homing switch toggle, linked to physical switch
+	bEnableHoming 		: BOOL := TRUE;	// becomes zero when switch is triggered
+
+	bSetHome			: BOOL; 	// sets current position to home
+	bInvertDir			: BOOL := FALSE;;		// becomes TRUE if angle counts negative when moving forward
+	iCountsPerWormRev	: UDINT; 	// encoder count per full rotation of outer worm gear
+	
+	// limit values
+	fMaxAngleDeg		: LREAL;	// max angle of outer worm gear in deg
+	fMaxDeflection		: LREAL; 	// max deflection in mm
+
+	fTotalCountPerRev : LREAL; // total encoder count per rev of outer worm gear
+
+END_VAR
+
+
+
+VAR_OUTPUT
+	fDeflection		: LREAL; 		// current deflection of slider
+	fCrankAngleDeg	: LREAL;		// outer worm gear angle in degrees
+	fCrankAngleRad	: LREAL; 		// outer worm gear angle in radians
+	
+	bIsHomed		: BOOL := FALSE; // TRUE when our NO limit switch has been triggered during homing
+	
+	nTotalCount		: LINT; // cumulative encoder count	
+
+END_VAR
+
+
+
+VAR
+	bFirstCycle		: BOOL := TRUE; // TRUE when we are on the first cycle
+	bLastHomeSwitch	: BOOL := FALSE; // stores state of homing switch from last cycle
+	nLastCounter	: UDINT; // encoder count from last cycle
+	nDeltaCounter	: DINT; // difference between encoder counts
+	nHomeOffset		: LINT := 0; // counter offset from homing operation
+	
+	fMaxAngleRad	: LREAL; 	// max angle in radians
+	fSinMaxAngle	: LREAL; 	// sine of max angle
+END_VAR
+
+
+VAR CONSTANT
+	PI		: LREAL := 3.14159265;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[
+
+// rollover tracking on first cycle
+IF bFirstCycle THEN
+	nLastCounter := nEncValue;
+	bFirstCycle := FALSE;
+END_IF
+
+
+// rollover-safe encoder counts
+nDeltaCounter := UDINT_TO_DINT(nEncValue - nLastCounter);
+nLastCounter := nEncValue;
+
+// invert the direction if the angle counts positive when moving forward
+IF bInvertDir THEN
+	nTotalCount := nTotalCount - nDeltaCounter;
+ELSE
+	nTotalCount := nTotalCount + nDeltaCounter;
+END_IF
+
+
+
+// capturing home position when switch is toggled
+IF bEnableHoming THEN
+	IF bHomeSwitchToggle AND NOT bLastHomeSwitch THEN
+		nHomeOffset := nTotalCount;
+		bIsHomed := TRUE;
+	END_IF
+END_IF
+bLastHomeSwitch := bHomeSwitchToggle;
+
+
+// calculating crank angle and mapping it to deflection values
+
+// we calculate the current deflection by multiplying the max deflection with a ratio of the max angle vs the current angle
+// sin is used because zero deflection is at the center of the stroke (sin(0) = 0)
+
+IF (fTotalCountPerRev > 0.0) AND (fMaxAngleDeg > 0.0) AND (fMaxAngleDeg < 180.0) THEN
+	fCrankAngleDeg := (LINT_TO_LREAL(nTotalCount - nHomeOffset) / fTotalCountPerRev) * 360.0;
+	fCrankAngleRad := fCrankAngleDeg * (PI / 180.0);
+	
+	fMaxAngleRad := fMaxAngleDeg * (PI / 180.0);
+	
+	fSinMaxAngle := SIN(fMaxAngleRad);
+	
+	IF fSinMaxAngle > 0.0 THEN
+		fDeflection := fMaxDeflection * (SIN(fCrankAngleRad) / fSinMaxAngle);
+	END_IF
+END_IF
+
+
+
+
+
+
+
+
+
+
+
+
+
+]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

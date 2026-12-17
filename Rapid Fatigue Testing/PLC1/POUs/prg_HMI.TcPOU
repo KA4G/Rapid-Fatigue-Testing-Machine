@@ -1,0 +1,142 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="prg_HMI" Id="{75efcaa7-0397-4bcf-b81c-32abf1922da4}" SpecialFunc="None">
+    <Declaration><![CDATA[PROGRAM prg_HMI
+VAR
+// PROGRAM FOR ALL VARIABLES EXPOSED TO THE HMI
+	i			: INT; // counting integer for for loop
+	bFreqValid	: BOOL; // TRUE if the entered frequency is valid
+	bForceValid	: BOOL; // TRUE if the entered force is valid
+	bTempValid	: BOOL; // TRUE if the entered max temperature is valid
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[// program for handling all variables entered into GVL_HMI and parsing them to their respective FBs
+
+// should also include safety checks to ensure that no dangerous values get parsed to the PLC
+
+
+// check if the requested testing force is below the max of the load cell
+// IF GVL_HMI.iDesTestingForce < 0 THEN
+// 	GVL_HMI.iTestingForceSetPoint := 0;
+// ELSIF GVL_HMI.iDesTestingForce > GVL_Limits.iMaxForce THEN
+// 	GVL_HMI.iTestingForceSetPoint := GVL_Limits.iMaxForce;
+// ELSE
+// 	GVL_HMI.iTestingForceSetPoint := GVL_HMI.iDesTestingForce;
+// END_IF
+// 
+// 
+// // check if the requested testing frequency is within safe limits
+// IF GVL_HMI.iDesFrequency < 0 THEN
+// 	GVL_HMI.iTestingFreqSetPoint := 0;
+// ELSIF GVL_HMI.iDesFrequency > GVL_Limits.iMaxFrequency THEN
+// 	GVL_HMI.iTestingFreqSetPoint := GVL_Limits.iMaxFrequency;
+// ELSE
+// 	GVL_HMI.iTestingFreqSetPoint := GVL_HMI.iDesFrequency;
+// END_IF
+
+
+
+// resetting all values before beginning lookup
+GVL_HMI.bThicknessValid		:= FALSE;
+GVL_HMI.fActiveMinFreq		:= 0.0;
+GVL_HMI.fActiveMaxFreq		:= 0.0;
+GVL_HMI.fActiveMinForce		:= 0.0;
+GVL_HMI.fActiveMaxForce		:= 0.0;
+
+
+// check that selected thickness is within bounds (extra check) and find the matching defined limits
+IF (GVL_HMI.fDesSpecThickness >= 0.299) AND (GVL_HMI.fDesSpecThickness <= 2.001) THEN
+	FOR i := 1 TO GVL_Limits.NUM_THICKNESS DO
+		IF ABS(GVL_HMI.fDesSpecThickness - GVL_Limits.arrTestLimits[i].fSpecThickness < 0.001) THEN
+			GVL_HMI.fActiveMinFreq		:= GVL_Limits.arrTestLimits[i].fMinTestingFreq;
+			GVL_HMI.fActiveMaxFreq		:= GVL_Limits.arrTestLimits[i].fMaxTestingFreq;
+			GVL_HMI.fActiveMinForce		:= GVL_Limits.arrTestLimits[i].fMinTestingForce;
+			GVL_HMI.fActiveMaxForce		:= GVL_Limits.arrTestLimits[i].fMaxTestingForce;
+			GVL_HMI.bThicknessValid		:= TRUE;
+			EXIT; // exit the for loop, so i stays locked at its current value
+		END_IF	
+	END_FOR
+END_IF
+
+
+// check the entered frequency and force against the limits for the given thickness
+// start by checking the thickness
+IF NOT GVL_HMI.bThicknessValid THEN
+	GVL_HMI.bParamsValid	:= FALSE; // parameters are not valid if the thickness is not valid
+	GVL_HMI.sValidationMsg 	:= 'Select a valid thickness.';
+ELSE
+	// check the frequency
+	IF (GVL_HMI.fDesFrequency >= GVL_HMI.fActiveMinFreq) AND (GVL_HMI.fDesFrequency <= GVL_HMI.fActiveMaxFreq) THEN
+		bFreqValid		:= TRUE;
+		GVL_HMI.fTestingFreqSetPoint	:= GVL_HMI.fDesFrequency;
+	ELSE
+		bFreqValid		:= FALSE;
+	END_IF
+	
+	// check the force
+	IF (GVL_HMI.iDesTestingForce >= LREAL_TO_INT(GVL_HMI.fActiveMinForce)) AND (GVL_HMI.iDesTestingForce <= LREAL_TO_INT(GVL_HMI.fActiveMaxForce)) THEN
+		bForceValid		:= TRUE;
+		GVL_HMI.iTestingForceSetPoint	:= GVL_HMI.iDesTestingForce;
+	ELSE
+		bForceValid		:= FALSE;
+	END_IF
+	
+	// check if the requested max specimen temperature is within prescribed limits
+	IF (GVL_HMI.fDesMaxSpecTemp >= GVL_Limits.fMinSpecTempLimit) AND (GVL_HMI.fDesMaxSpecTemp <= GVL_Limits.fMaxSpecTempLimit) THEN
+		bTempValid		:= TRUE;
+		GVL_HMI.fMaxSpecTempSetPoint	:= GVL_HMI.fDesMaxSpecTemp;
+	ELSE
+		bTempValid		:= FALSE;
+	END_IF
+	
+	
+	// check if entered parameters are valid
+	IF NOT bFreqValid THEN
+		GVL_HMI.bParamsValid	:= FALSE;
+		GVL_HMI.sValidationMsg 	:= 'Frequency is outside the allowed range for this thickness.';
+	ELSIF NOT bForceValid THEN
+		GVL_HMI.bParamsValid	:= FALSE;
+		GVL_HMI.sValidationMsg 	:= 'Force is outside the allowed range for this thickness.';
+	ELSIF NOT bTempValid THEN
+		GVL_HMI.bParamsValid	:= FALSE;
+		GVL_HMI.sValidationMsg 	:= 'Max specimen temperature is outside the allowed range for this thickness.';
+	ELSE
+		GVL_HMI.bParamsValid	:= TRUE;
+		GVL_HMI.sValidationMsg 	:= 'Parameters valid. Ready to start.';
+	END_IF
+	
+	
+END_IF
+
+
+
+// check if the requested stiffness reduction is within safe limits
+IF GVL_HMI.iDesStiffnessReduction < 0 THEN
+	GVL_HMI.iTestingStiffnessRed := 0;
+ELSIF GVL_HMI.iDesStiffnessReduction > GVL_Limits.iMaxStiffnessRed THEN
+	GVL_HMI.iTestingStiffnessRed := GVL_Limits.iMaxStiffnessRed;
+ELSE
+	GVL_HMI.iTestingStiffnessRed := GVL_HMI.iDesStiffnessReduction;
+END_IF
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

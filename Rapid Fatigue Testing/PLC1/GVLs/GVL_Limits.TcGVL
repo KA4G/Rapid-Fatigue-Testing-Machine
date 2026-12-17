@@ -1,0 +1,81 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <GVL Name="GVL_Limits" Id="{b2b2027f-635e-4e25-9e19-054280b20404}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+
+VAR_GLOBAL CONSTANT
+	
+	// LOAD CELL
+	iMaxCapacity 		: DINT := 200; 			// max capacity in Newtons
+	fC_Nom 				: LREAL := 1.5291; 		// sensitivity in mV/V from calibration sheet
+	fLoadDeadband		: LREAL := 0.1; 		// hysteresis band for force signal
+	fAlphaFilter		: LREAL := 0.5; 		// OLD VALUE 0.2, low-pass smoothing for force signal (0.0 to 1.0 --> 1.0 means no filter)
+	
+	
+	// GENERAL PROCESS
+	iMaxFrequency 		: DINT := 20; 			// max safe testing frequency in Hz
+	iMaxStiffnessRed	: DINT := 40; 			// max safe stiffness reduction in %
+	iMaxCycleCount		: UDINT := 5_000_000; 	// max number of fatigue cycles
+	iMaxForce			: DINT := 150; 			// max safe force in Newtons
+	fMaxSpecTempLimit	: LREAL := 100.0; 		// max permissible specimen temperature to be entered
+	fMinSpecTempLimit	: LREAL := 22.0; 		// minimum permissible specimen temperature to be entered
+	fRunningAvgFLimit	: LREAL := 1.0; 		// limit for the running average of the peak force, test should stop if below the limit	
+	
+	// DEFLECTION MAPPING WRT. ENCODER POSITION
+	fMaxDeflectionPos	: LREAL := 40.0; 		// max positive deflection
+	fMaxWormAngleDeg	: LREAL := 70.0; 		// max rotation angle of the worm gear
+	
+	iEncIncrement		: UDINT := 200; // encoder increments of AS1020-0110
+	iEncCountsPerRev	: UDINT := iEncIncrement * 64; // encoder increments per motor revolution, 64-fold microstepping
+	iCountsPerWormRev	: UDINT := iEncCountsPerRev * 200; // encoder count for one full revolution of outer worm gear, 200:1 ratio
+	
+	
+	// IR TEMPERATURE SENSOR
+	iMinRawCountIR		: DINT := 0; 		// minimum value for analog input
+	iMaxRawCountIR		: DINT := 16383; 	// maximum value for analog input
+	rMinTempSensor		: REAL := 0.0; 		// minimum temperature measurement from sensor's data sheet
+	rMaxTempSensor		: REAL := 500.0; 	// maximum temperature measurement from sensor's data sheet
+	rMaxAllowedRise		: REAL := 10.0; 	// maximum permitted rise in specimen temperature
+	
+	
+	NUM_THICKNESS		: INT := 18; // number of specimen thicknesses
+	
+	arrTestLimits : ARRAY[1..NUM_THICKNESS] OF ST_TestLimits := [
+		(fSpecThickness := 0.3, fMinTestingFreq := 1.5, fMaxTestingFreq := 20.08, fMinTestingForce := 1.0, fMaxTestingForce := 150.0),
+		(fSpecThickness := 0.4, fMinTestingFreq := 2.17, fMaxTestingFreq := 25.25, fMinTestingForce := 1.0, fMaxTestingForce := 150.0),
+		(fSpecThickness := 0.5, fMinTestingFreq := 2.67, fMaxTestingFreq := 29.83, fMinTestingForce := 1.0, fMaxTestingForce := 150.0),
+		(fSpecThickness := 0.6, fMinTestingFreq := 2.5, fMaxTestingFreq := 24.75, fMinTestingForce := 1.0, fMaxTestingForce := 150.0),
+		(fSpecThickness := 0.7, fMinTestingFreq := 3.0, fMaxTestingFreq := 27.67, fMinTestingForce := 1.0, fMaxTestingForce := 150.0),
+		(fSpecThickness := 0.8, fMinTestingFreq := 3.5, fMaxTestingFreq := 30.42, fMinTestingForce := 1.0, fMaxTestingForce := 150.0),
+		(fSpecThickness := 0.9, fMinTestingFreq := 4.0, fMaxTestingFreq := 32.83, fMinTestingForce := 1.0, fMaxTestingForce := 150.0),
+		(fSpecThickness := 1.0, fMinTestingFreq := 3.67, fMaxTestingFreq := 27.78, fMinTestingForce := 1.0, fMaxTestingForce := 150.0),
+		(fSpecThickness := 1.1, fMinTestingFreq := 4.0, fMaxTestingFreq := 29.58, fMinTestingForce := 1.0, fMaxTestingForce := 150.0),
+		(fSpecThickness := 1.2, fMinTestingFreq := 4.33, fMaxTestingFreq := 31.42, fMinTestingForce := 1.0, fMaxTestingForce := 150.0),
+		(fSpecThickness := 1.3, fMinTestingFreq := 4.67, fMaxTestingFreq := 33.17, fMinTestingForce := 1.0, fMaxTestingForce := 150.0),
+		(fSpecThickness := 1.4, fMinTestingFreq := 5.0, fMaxTestingFreq := 34.75, fMinTestingForce := 1.0, fMaxTestingForce := 150.0),
+		(fSpecThickness := 1.5, fMinTestingFreq := 5.33, fMaxTestingFreq := 36.33, fMinTestingForce := 1.0, fMaxTestingForce := 150.0),
+		(fSpecThickness := 1.6, fMinTestingFreq := 5.67, fMaxTestingFreq := 37.83, fMinTestingForce := 1.0, fMaxTestingForce := 150.0),
+		(fSpecThickness := 1.7, fMinTestingFreq := 6.0, fMaxTestingFreq := 39.25, fMinTestingForce := 1.0, fMaxTestingForce := 150.0),
+		(fSpecThickness := 1.8, fMinTestingFreq := 6.5, fMaxTestingFreq := 40.67, fMinTestingForce := 1.0, fMaxTestingForce := 150.0),
+		(fSpecThickness := 1.9, fMinTestingFreq := 7.0, fMaxTestingFreq := 42.0, fMinTestingForce := 1.0, fMaxTestingForce := 150.0),
+		(fSpecThickness := 2.0, fMinTestingFreq := 7.5, fMaxTestingFreq := 43.33, fMinTestingForce := 1.0, fMaxTestingForce := 150.0)
+	];
+	
+END_VAR
+
+
+// 	fSpecThickness		: LREAL; // specimen thickness in mm
+// 	fMaxTestingFreq		: LREAL; // maximum testing frequency for a given thickness
+// 	fMinTestingFreq		: LREAL; // minimum testing frequency for a given thickness
+// 	fMaxTestingForce	: LREAL; // maximum testing force for a given thickness
+// 	fMinTestingForce	: LREAL; // minimum testing force for a given thickness
+	
+	
+	
+	
+	
+	
+	
+	]]></Declaration>
+  </GVL>
+</TcPlcObject>

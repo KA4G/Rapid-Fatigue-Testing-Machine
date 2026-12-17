@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Name>Drive Manager 2</Name>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{d5492e2e-6e15-4acd-9bab-a7192d705a64}</ProjectGuid>
+    <TcPath>C:\Users\magnu\OneDrive - Aalborg Universitet\5. semester\P5-projekt\ST\Rapid Fatigue Testing\Rapid Fatigue Testing\Rapid Fatigue Testing.tsproj</TcPath>
+    <AssemblyName>TwinCAT Drive Manager 2 Project1</AssemblyName>
+    <RootNamespace>TwinCAT Drive Manager 2 Project1</RootNamespace>
+    <SaveDriveDataAsFiles>False</SaveDriveDataAsFiles>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="Term 4 (EL7047).tcdmdrv">
+      <SubType>Content</SubType>
+      <IoItemPathName>TIID^CX9240^Term Main (EK1200)^Term 4 (EL7047)</IoItemPathName>
+    </Content>
+    <Content Include="Term 6 %28AX8620-0000-0103%29.tcdmdrv">
+      <SubType>Content</SubType>
+      <IoItemPathName>TIID^CX9240^Term 6 (AX8620-0000-0103)</IoItemPathName>
+    </Content>
+    <Content Include="Term 6 %28AX8620-0000-0103%29\Drive 7 %28AX8206-0100-0105%29.tcdmdrv">
+      <SubType>Content</SubType>
+      <DependentUpon>Term 6 (AX8620-0000-0103).tcdmdrv</DependentUpon>
+      <IoItemPathName>TIID^CX9240^Term 6 (AX8620-0000-0103)^Drive 7 (AX8206-0100-0105)</IoItemPathName>
+    </Content>
+    <Content Include="Term 6 %28AX8620-0000-0103%29\Drive 8 %28AX8206-0100-0105%29.tcdmdrv">
+      <SubType>Content</SubType>
+      <DependentUpon>Term 6 (AX8620-0000-0103).tcdmdrv</DependentUpon>
+      <IoItemPathName>TIID^CX9240^Term 6 (AX8620-0000-0103)^Drive 8 (AX8206-0100-0105)</IoItemPathName>
+    </Content>
+  </ItemGroup>
+</Project>

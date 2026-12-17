@@ -1,0 +1,211 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="fb_LoadCell" Id="{6f4c6bea-1d30-45d5-ba00-c8b940c6df9c}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK fb_LoadCell
+
+// INPUT VARIABLES FOR THIS FUNCTION BLOCK
+VAR_INPUT
+	bZeroLoadCell 	: BOOL; // sets current reading to zero
+	
+	// Data sheet parameters
+	iMaxCapacity 	: DINT; // max capacity in Newtons
+	fC_Nom 			: LREAL; // sensitivity in mV/V
+	
+	fUDiff 			: LREAL; // differential measuring voltage in mV
+	fURef 			: LREAL; // reference / excitation voltage 
+	
+	bEnable 		: BOOL; // enable calculations
+	bTare 			: BOOL; // triggers Tare / zeroing
+	bClearTare 		: BOOL; // clear stored tare offset
+	bCalibrate 		: BOOL; // trigger calibration of load cell
+	
+	fAlphaFilter 	: LREAL; // alpha filter, loaded from GVL_Limits
+	fHysteresisBand	: LREAL; // hysteresis band, loaded from GVL_Limits
+	
+	bStartCount		: BOOL; // TRUE when load cell should start counting cycles
+	bResetCount		: BOOL; // TRUE when cycle counter should be reset
+	
+END_VAR
+
+
+// OUTPUT VARIABLES FOR THIS FUNCTION BLOCK
+VAR_OUTPUT
+	fActualLoad 	: LREAL; // scaled load reading in Newtons
+	
+	// Error handling
+	bReady 			: BOOL; // ready / signal ok
+	bError 			: BOOL; // error occured
+	
+	// peaks and valleys
+	fLastPeak 		: LREAL; // previous peak force value in N
+	fLastValley		: LREAL; // previous valley force value in N
+	fDeltaForce		: LREAL; // peak-to-peak force range in N
+	
+	nCycleCount		: UDINT; // completed fatigue cycles
+	bNewCycleReady	: BOOL; // new cycle ready, TRUE for one scan when a cycle finishes
+	
+	fRunningAvgPeak	: LREAL := 0.0; // output the running average of the peak forces
+	
+	bResetSuccess	: BOOL := FALSE; // TRUE if cycle count is succesfully reset
+	
+	fFilteredLoad	: LREAL; // filtered load value
+END_VAR
+
+
+// INTERNAL VARIABLES FOR THIS FUNCTION BLOCK
+VAR
+	fStoredTare 	: LREAL := 0.0; // stored tare value
+	tareTrigger 	: R_TRIG; // rising edge detector for Tare command
+	fBridgeRatio 	: LREAL; // internally calculated bridge ratio
+	
+	fMeanLoad 		: LREAL := 0.0; // mean load value, we strive for fully-reversed
+	fRunMax			: LREAL := -1E9; // records max force value for current cycle
+	fRunMin			: LREAL := 1E9; // records min force value for current cycle
+	bInUpperHalf	: BOOL; // TRUE if the force is in the upper half
+	bInitialized	: BOOL; // TRUE if initialized for the first time
+	
+	fRunningAvgSum	: LREAL := 0.0;	// sum of running average of peak force 
+	nRecordedCycles	: INT := 0; 	// no. of recorded cycles for use in running average
+	aPeakHistory	: ARRAY[1..3] OF LREAL := [0.0, 0.0, 0.0]; // array for storing peak history
+	i				: INT;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[
+IF NOT bResetCount THEN
+	bResetSuccess	:= FALSE; // reset bResetSuccess when the reset bool returns to FALSE
+END_IF
+
+// resetting the cycle count
+IF bResetCount AND NOT bResetSuccess THEN
+	nCycleCount		:= 0;
+	bResetSuccess	:= TRUE;
+	RETURN; // skip all code below
+END_IF
+
+
+IF bEnable THEN
+	// calculate the live Bridge Ratio in mV/V
+	IF fURef > 0.0 THEN
+		fBridgeRatio := ((fUDiff * (27.0 / 2147483647.0)) / (fURef * (13.5 / 2147483647.0))); 
+	ELSE
+		fBridgeRatio := 0.0;
+	END_IF
+	
+	// tare handling
+	tareTrigger(CLK := bTare);
+	IF tareTrigger.Q THEN
+		fStoredTare := fBridgeRatio;
+	END_IF
+	
+	// clearing the stored tare offset
+	IF bClearTare THEN
+		fStoredTare := 0.0;
+	END_IF
+	
+
+	// calculate force reading, source: beckhoff infosys
+	IF fC_Nom > 0.0 THEN
+		fActualLoad := (fBridgeRatio - fStoredTare) * (DINT_TO_LREAL(iMaxCapacity) / fC_Nom); // actual load reading in Newtons
+	ELSE
+		fActualLoad := 0.0;
+	END_IF
+
+	
+END_IF
+
+
+IF bStartCount THEN
+
+	// bInitialized is FALSE upon start and will be TRUE for the rest of the test
+	IF NOT bInitialized THEN
+		fFilteredLoad 	:= fActualLoad;
+		fMeanLoad		:= 0.0;
+		bInUpperHalf 	:= (fActualLoad >= fMeanLoad);
+		bInitialized 	:= TRUE;
+	ELSE
+		fFilteredLoad := fFilteredLoad + fAlphaFilter * (fActualLoad - fFilteredLoad);
+	END_IF
+
+	// we are now in a cycle, so we set to FALSE until complete
+	bNewCycleReady := FALSE;
+
+	// tracking the running min and max during the active cycle
+	// the max in the current cycle is set to the current reading if it is above the previously logged max
+	IF fFilteredLoad > fRunMax THEN
+		fRunMax := fFilteredLoad;
+	END_IF
+	// and vice versa for the min load
+	IF fFilteredLoad < fRunMin THEN
+		fRunMin := fFilteredLoad;
+	END_IF
+
+
+	// detecting if we cross the threshold force value
+
+	IF NOT bInUpperHalf AND (fFilteredLoad > (fMeanLoad + fHysteresisBand)) THEN
+	bInUpperHalf := TRUE; // if we were not in the upper half and then cross the threshold, we must be in the upper half
+	
+	
+		// save completed cycles
+		IF nCycleCount > 0 THEN
+			fLastPeak 		:= fRunMax; // the peak for the previous run is the max achieved in that cycle
+			fLastValley 	:= fRunMin; // the valley for the previous run is the min achieved in that cycle
+			fDeltaForce 	:= fLastPeak - fLastValley; // Delta is computed
+			bNewCycleReady	:= TRUE; // we are now ready for a new cycle to begin 
+		END_IF
+	
+	// reset all trackers for the new cycle
+	fRunMax := fFilteredLoad;
+	fRunMin := fFilteredLoad;
+	nCycleCount := nCycleCount + 1;
+	
+	// check if we cross back down below the threshold
+	ELSIF bInUpperHalf AND (fFilteredLoad < (fMeanLoad - fHysteresisBand)) THEN
+		bInUpperHalf := FALSE; // if we cross back below the threshold, we are no longer in the upper half
+	END_IF
+
+ELSE
+	bInitialized	:= FALSE;
+	fRunMax			:= 0.0;
+	fRunMin			:= 0.0;
+END_IF
+
+
+// calculating the running average of peak force across the previous three cycles, used for stopping the test if specimen breaks
+IF bNewCycleReady THEN
+	fMeanLoad		:= (fLastPeak + fLastValley) / 2.0;	
+
+	aPeakHistory[3] := aPeakHistory[2];
+	aPeakHistory[2] := aPeakHistory[1];
+	aPeakHistory[1] := fLastPeak;
+	
+	IF nRecordedCycles < 3 THEN
+		nRecordedCycles := nRecordedCycles + 1;
+	END_IF
+	
+	fRunningAvgSum		:= 0.0;
+	FOR i := 1 TO nRecordedCycles DO
+		fRunningAvgSum 		:= fRunningAvgSum + aPeakHistory[i];
+	END_FOR
+	
+	IF nRecordedCycles > 0 THEN
+		fRunningAvgPeak		:= fRunningAvgSum / INT_TO_LREAL(nRecordedCycles);
+	END_IF
+	
+END_IF
+
+
+
+
+
+
+
+
+
+
+
+]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

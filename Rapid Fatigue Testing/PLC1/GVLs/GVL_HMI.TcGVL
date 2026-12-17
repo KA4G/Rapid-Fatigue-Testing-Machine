@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <GVL Name="GVL_HMI" Id="{12d34a2b-52e9-4896-93f4-42beaf3d3595}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+VAR_GLOBAL
+	
+	// REQUESTED VALUES
+	fDesFrequency 				: LREAL; //desired testing frequency in Hz
+	iDesTestingForce			: DINT; // desired testing force in N
+	iDesStiffnessReduction		: DINT; // desired stiffness reduction
+	fDesMaxSpecTemp				: LREAL; // desired max temp for specimen
+	
+	
+	// SPECIMEN VALUES
+	fValidSpecThickness			: LREAL; // checked specimen thickness
+	fDesSpecThickness			: LREAL; // desired specimen thickness from HMI
+	
+	// SETPOINTS
+	fTestingFreqSetPoint	: LREAL; // frequency setpoint after evaluation
+	iTestingForceSetPoint	: DINT; // setpoint for testing force, pos. peak
+	iTestingStiffnessRed	: DINT; // setpoint for stiffness reduction
+	fMaxSpecTempSetPoint	: LREAL; // setpoint for max specimen temperature
+	
+	fActiveMinFreq			: LREAL := 0.0; // active lower limit for freq
+	fActiveMaxFreq			: LREAL := 0.0; // active upper limit for freq
+	fActiveMinForce			: LREAL := 0.0; // active lower limit for force
+	fActiveMaxForce			: LREAL := 0.0; // active upper limit for force
+	bThicknessValid			: BOOL := FALSE; // TRUE if the selected/entered thickness is valid
+	bParamsValid			: BOOL := FALSE; // TRUE if the entered parameters are all valid
+	sValidationMsg			: STRING(80); // string for message on the HMI
+
+	
+END_VAR
+
+
+
+]]></Declaration>
+  </GVL>
+</TcPlcObject>

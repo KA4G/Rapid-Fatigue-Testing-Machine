@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="ST_TestLimits" Id="{d65f1286-62bc-495d-8d16-3a1322d40708}">
+    <Declaration><![CDATA[TYPE ST_TestLimits :
+STRUCT
+	fSpecThickness		: LREAL; // specimen thickness in mm
+	fMaxTestingFreq		: LREAL; // maximum testing frequency for a given thickness
+	fMinTestingFreq		: LREAL; // minimum testing frequency for a given thickness
+	fMaxTestingForce	: LREAL; // maximum testing force for a given thickness
+	fMinTestingForce	: LREAL; // minimum testing force for a given thickness
+
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <GVL Name="GVL_LoadCell" Id="{9f7fe19a-767e-4452-8455-d3f1889ccd6c}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+VAR_GLOBAL
+	nTerminalUDiff   AT %I* : DINT; // UDiff reading from terminal
+    nTerminalURef    AT %I* : DINT; // URef reading from terminal
+    bTerminalError   AT %I* : BOOL; // terminal error detection
+	bDoTare					: BOOL; // command to execute tare
+	
+END_VAR
+
+]]></Declaration>
+  </GVL>
+</TcPlcObject>

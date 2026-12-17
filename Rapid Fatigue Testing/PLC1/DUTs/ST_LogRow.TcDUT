@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="ST_LogRow" Id="{05419072-fcad-467b-ac19-e362bdcda3de}">
+    <Declaration><![CDATA[TYPE ST_LogRow :
+STRUCT
+	fElapsedSec		: LREAL;
+	fForceN			: LREAL;
+	fStiffRedPct	: LREAL;
+	nCycleCount		: UDINT;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

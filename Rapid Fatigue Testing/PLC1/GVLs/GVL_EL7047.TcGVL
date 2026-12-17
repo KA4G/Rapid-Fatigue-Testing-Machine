@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <GVL Name="GVL_EL7047" Id="{cbea2bf3-ca8c-44de-bea1-2f674bb62983}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+VAR_GLOBAL
+	
+// VARIABLES FROM PLC TO EL7047
+	xEnable AT %Q* : BOOL;
+    xReset  AT %Q* : BOOL;
+	iVelocity       AT %Q* : INT;
+
+
+	// VARIABLES FROM EL7047 TO PLC
+	xReady    AT %I* : BOOL;
+	xStmError   AT %I* : BOOL;  
+    xWarning    AT %I* : BOOL;  
+    xMovingPos  AT %I* : BOOL;  
+    xMovingNeg  AT %I* : BOOL;  	
+
+	xEncValue	AT %I* : UDINT; // raw encoder value
+END_VAR]]></Declaration>
+  </GVL>
+</TcPlcObject>

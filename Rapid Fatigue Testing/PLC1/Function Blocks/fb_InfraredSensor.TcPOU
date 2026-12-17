@@ -1,0 +1,78 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="fb_InfraredSensor" Id="{c326b1ef-ce5c-4ba1-9923-6f9d4795b0b2}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK fb_InfraredSensor
+
+VAR_INPUT
+    iRawTempValue		: DINT; // raw analog input value
+	iMinRawCountIR		: DINT; // minimum value for analog input
+	iMaxRawCountIR		: DINT; // maximum value for analog input
+	rMinTempSensor		: REAL; // minimum temperature measurement from sensor's data sheet
+	rMaxTempSensor		: REAL; // maximum temperature measurement from sensor's data sheet
+	rMaxAllowedRise		: REAL; // maximum permitted rise in specimen temperature
+	rMaxAllowedTemp		: REAL; // maximum permitted specimen temperature
+	bHardwareError		: BOOL;	// error entrance from IR sensor
+    bIRInitialized    	: BOOL; // initialization flag for first cycle
+	bTestRunning		: BOOL;	// TRUE if test is running
+	bClearStartTemp		: BOOL; // TRUE when the starting temperature should be reset
+END_VAR
+
+
+VAR_OUTPUT
+    bSpecOverheated		: BOOL;	// TRUE if actual temperature exceeds threshold
+	bIRError			: BOOL;	// TRUE if the IR sensor provides min or max output
+END_VAR
+
+
+VAR
+    rPreviousCappedTemp : REAL := 0.0;  // internal memory for rate-of-rise limiting
+	rStartTempValue		: REAL; 		// starting temperature value
+    rSpecTemperature	: REAL;         // calculated specimen temperature in celsius
+	tempTrigger			: R_TRIG;		// trigger for initializing
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[
+// Converting raw signal to a temperature value in Celsius
+IF iMaxRawCountIR <> iMinRawCountIR THEN // we check if the min and max values are different
+	rSpecTemperature	:= rMinTempSensor + DINT_TO_REAL(iRawTempValue - iMinRawCountIR) * (rMaxTempSensor - rMinTempSensor) / DINT_TO_REAL(iMaxRawCountIR - iMinRawCountIR);
+END_IF 	// we calculate how far we are above the minimum count, convert it to a percentage by dividing by the total raw span, 
+		// scale the percentage to the temperature span and add the minimum temperature offset from the sensor, rMinTempSensor
+	
+
+// we calculate the starting temperature upon receiving the bIRInitialized flag	
+tempTrigger(CLK := bIRInitialized);
+IF tempTrigger.Q AND (iMaxRawCountIR <> iMinRawCountIR) THEN
+	rStartTempValue		:= rSpecTemperature;
+END_IF
+
+// clear the stored starting temperature
+IF bClearStartTemp THEN
+	rStartTempValue		:= 0.0;
+END_IF
+
+// if the temperature rises too high above the starting temperature, the specimen has overheated
+// IF rSpecTemperature > (rStartTempValue + rMaxAllowedRise) AND bTestRunning THEN
+// 	bSpecOverheated 	:= TRUE;
+// ELSE
+// 	bSpecOverheated		:= FALSE;
+// END_IF
+
+
+// if the temperature rises above the maximum temperature entered by the user, the specimen has overheated
+IF rSpecTemperature > rMaxAllowedTemp AND bTestRunning THEN
+	bSpecOverheated		:= TRUE;
+ELSE
+	bSpecOverheated		:= FALSE;
+END_IF
+
+
+// raise an error if the raw values hit the limits or a hardware error occurs
+IF iRawTempValue <= iMinRawCountIR OR iRawTempValue >= iMaxRawCountIR OR bHardwareError THEN
+	bIRError		:= TRUE;
+END_IF
+
+
+]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

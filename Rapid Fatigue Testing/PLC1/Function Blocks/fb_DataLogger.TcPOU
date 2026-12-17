@@ -1,0 +1,274 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="fb_DataLogger" Id="{35b47422-7dfb-48ef-b751-d6ba126d63ec}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK fb_DataLogger
+VAR_INPUT
+	bDataLogEnable		: BOOL; 		// signal to enable the data logging function block
+	bLoggingTrigger		: BOOL; 		// trigger signal to log data
+	sFileName			: T_MaxString;	// file path, string of max length
+	
+	// DATA
+	fForceN				: LREAL;		// force in Newton
+	fStiffRedPct		: LREAL;		// stiffness reduction in percent
+	nCycleCount			: UDINT;		// completed fatigue cycles
+
+END_VAR
+
+
+VAR_OUTPUT
+	bFileIsOpen			: BOOL; 		// TRUE when the CSV file is open
+	bBusy				: BOOL; 		// TRUE when the program is busy writing to the file
+	bError				: BOOL;			// TRUE if an error occurs
+	nErrorID			: UDINT;		// error ID as an integer
+
+END_VAR
+
+VAR CONSTANT
+	iMaxRows			: UDINT := 100000;	// max number of rows in a test data file
+	iFlushBatch			: UINT	:= 50;		// rows per chunk to write in fb_FileWrite
+	iChunkBufSize		: UDINT := 16384;	// bytes per write chunk
+END_VAR
+
+VAR
+	iLogState			: INT := 0;		// state variable
+	fbFileOpen			: FB_FileOpen;	// function block for opening files
+	fbFilePuts			: FB_FilePuts;	// function block for editing files
+	fbFileClose			: FB_FileClose;	// function block for closing files
+	fbFileWrite			: FB_FileWrite; // function block for writing to files
+	hFile				: UINT := 0;
+	sLine				: T_MaxString;
+	tStartTime			: TIME;
+	fElapsedSec			: LREAL;
+	fbTrig				: R_TRIG;
+	
+	aRows				: ARRAY[0..iMaxRows - 1] OF ST_LogRow;
+	nRowCount			: UINT := 0;
+	nFlushIndex			: UINT := 0;
+	nBatchCount			: UINT;
+	nIndex				: UINT;
+	aChunkBuf			: ARRAY[0..iChunkBufSize - 1] OF BYTE;
+	nChunkLength		: UDINT;
+	sRowString			: STRING(255);
+	nCharIndex			: DINT;
+	
+	bTriggerPrev		: BOOL := FALSE;
+	bTriggerEdge		: BOOL;
+	
+	
+	
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[
+// rising edge trigger to start logging data
+fbTrig(CLK := bLoggingTrigger);
+
+
+CASE iLogState OF
+	
+	0: // IDLE STATE
+	bFileIsOpen		:= FALSE; 	// file is not open
+	bBusy			:= FALSE; 	// we are not busy writing
+	nRowCount		:= 0;		// reset number of rows
+	nFlushIndex		:= 0;		// reset flushing index
+	
+	IF bDataLogEnable THEN
+		bError		:= FALSE;
+		nErrorID	:= 0;
+		bBusy		:= TRUE;
+		tStartTime	:= TIME();
+		fbFileOpen(bExecute := FALSE); // do not open the file in idle state
+		iLogState	:= 10;
+	END_IF
+	
+	
+	10: // OPEN FILE
+	// FOPEN_MODEWRITE creates a blank file to write in
+	// FOPEN_MODETEXT opens a file in text mode
+	fbFileOpen(
+		sNetId		:= '',
+		sPathName	:= sFileName,
+		nMode		:= FOPEN_MODEWRITE OR FOPEN_MODETEXT,		
+		ePath		:= PATH_GENERIC, 							
+		bExecute	:= TRUE,
+		tTimeout	:= T#5S
+	);
+	
+	IF NOT fbFileOpen.bBusy THEN
+		fbFileOpen(bExecute := FALSE); // stop sending signal to open file
+		
+		IF fbFileOpen.bError THEN
+			bError		:= TRUE;
+			nErrorID	:= fbFileOpen.nErrId; // error code from function block
+			iLogState	:= 99;
+		ELSE
+			hFile		:= fbFileOpen.hFile; // assign ID to currently open file
+			bFileIsOpen	:= TRUE;
+			sLine		:= 'Time [s];Force [N]; Stiffness Reduction [%]; Cycle no.$N';
+			fbFilePuts(bExecute := FALSE);
+			iLogState	:= 20; // go to state 20 to write header to file
+		END_IF
+	END_IF
+	
+	
+	
+	20: // WRITE HEADER
+	fbFilePuts(
+		sNetId		:= '',
+		hFile		:= hFile,
+		sLine		:= sLine,
+		bExecute	:= TRUE,
+		tTimeout	:= T#5S
+	);
+	
+	IF NOT fbFilePuts.bBusy THEN
+		fbFilePuts(bExecute := FALSE);
+		IF fbFilePuts.bError THEN
+			bError		:= TRUE;
+			nErrorID	:= fbFilePuts.nErrId;
+			iLogState	:= 99;
+		ELSE
+			fbFilePuts(bExecute := FALSE);
+			iLogState	:= 30; // go to state 30 and wait for a trigger or stop
+		END_IF
+	END_IF
+	
+	
+	30: // WAIT FOR TRIGGER OR STOP
+	bBusy		:= FALSE;
+	
+	// while memory capacity remains, capture sample points into array on the trigger
+	IF bLoggingTrigger AND (nRowCount < iMaxRows) THEN
+		aRows[nRowCount].fElapsedSec	:= DINT_TO_LREAL(TIME_TO_DINT(TIME() - tStartTime)) / LREAL#1000.0;
+		aRows[nRowCount].fForceN		:= fForceN;
+		aRows[nRowCount].fStiffRedPct	:= fStiffRedPct;
+		aRows[nRowCount].nCycleCount	:= nCycleCount;
+		nRowCount						:= nRowCount + 1;
+	END_IF
+	
+	
+	IF ((nRowCount - nFlushIndex) >= iFlushBatch) OR ((NOT bDataLogEnable) AND (nRowCount > nFlushIndex)) THEN
+		nBatchCount		:= MIN(iFlushBatch, nRowCount - nFlushIndex);
+		nChunkLength	:= 0;
+		
+		FOR nIndex := 0 TO nBatchCount - 1 DO
+			sRowString	:= CONCAT(LREAL_TO_FMTSTR(aRows[nFlushIndex + nIndex].fElapsedSec, 3, TRUE), ';'); // converting LREAL to formatted string FMTSTR with 3 decimals
+			sRowString	:= CONCAT(sRowString, LREAL_TO_FMTSTR(aRows[nFlushIndex + nIndex].fForceN, 3, TRUE));
+			sRowString	:= CONCAT(sRowString, ';');
+			sRowString	:= CONCAT(sRowString, LREAL_TO_FMTSTR(aRows[nFlushIndex + nIndex].fStiffRedPct, 3, TRUE));
+			sRowString	:= CONCAT(sRowString, ';');
+			sRowString	:= CONCAT(sRowString, UDINT_TO_STRING(aRows[nFlushIndex + nIndex].nCycleCount));
+			sRowString	:= CONCAT(sRowString, '$N');
+			
+			FOR nCharIndex := 0 TO UDINT_TO_DINT(LEN(sRowString)) - 1 DO
+				IF nChunkLength < iChunkBufSize THEN
+					aChunkBuf[nChunkLength] := sRowString[nCharIndex];
+					nChunkLength			:= nChunkLength + 1;
+				END_IF
+			END_FOR
+			
+		END_FOR
+		
+		bBusy	:= TRUE;
+		fbFileWrite(bExecute := FALSE);
+		iLogState	:= 35;
+	ELSIF NOT bDataLogEnable THEN
+		fbFileClose(bExecute := FALSE);
+		iLogState	:= 40;
+	END_IF
+	
+		
+	35: // WRITE BUFFERED CHUNK TO FILE
+	
+	IF bTriggerEdge AND (nRowCount < iMaxRows) THEN
+		aRows[nRowCount].fElapsedSec	:= DINT_TO_LREAL(TIME_TO_DINT(TIME() - tStartTime)) / LREAL#1000.0;
+		aRows[nRowCount].fForceN		:= fForceN;
+		aRows[nRowCount].fStiffRedPct	:= fStiffRedPct;
+		aRows[nRowCount].nCycleCount	:= nCycleCount;
+		nRowCount						:= nRowCount + 1;
+	END_IF
+	
+	fbFileWrite(
+		sNetId		:= '',
+		hFile		:= hFile,
+		pWriteBuff	:= ADR(aChunkBuf),
+		cbWriteLen	:= nChunkLength,
+		bExecute	:= TRUE,
+		tTimeout	:= T#5S
+	);
+
+	IF NOT fbFileWrite.bBusy THEN
+		fbFileWrite(bExecute := FALSE);
+		IF fbFileWrite.bError OR (fbFileWrite.cbWrite < nChunkLength) THEN
+			bError		:= TRUE;
+			nErrorID	:= fbFileWrite.nErrId;
+			iLogState	:= 99;
+		ELSE
+			nFlushIndex	:= nFlushIndex + nBatchCount;
+			iLogState	:= 30; // go back to state 30 and create a new line
+		END_IF
+		
+	END_IF
+
+	40: // CLOSE FILE
+	
+	bBusy	:= TRUE;
+	
+	fbFileClose(
+		sNetId		:= '',
+		hFile		:= hFile,
+		bExecute	:= TRUE,
+		tTimeout	:= T#5S
+	);
+	
+	
+	IF NOT fbFileClose.bBusy THEN
+		fbFileClose(bExecute := FALSE);
+		IF fbFileClose.bError THEN
+			bError		:= TRUE;
+			nErrorID	:= fbFileClose.nErrId;
+			iLogState	:= 99;
+		ELSE
+			hFile		:= 0;
+			bFileIsOpen	:= FALSE;
+			bBusy		:= FALSE;
+			iLogState	:= 0; // go back to idle state
+		END_IF
+	END_IF
+	
+	
+	99: // ERROR STATE
+	bBusy	:= FALSE;
+	IF hFile <> 0 THEN
+		fbFileClose(
+			sNetId		:= '',
+			hFile		:= hFile,
+			bExecute	:= TRUE,
+			tTimeout	:= T#5S
+		);
+		IF NOT fbFileClose.bBusy THEN
+			fbFileClose(bExecute := FALSE);
+			hFile		:= 0;
+			bFileIsOpen	:= FALSE;
+		END_IF
+	END_IF
+	
+	IF (NOT bDataLogEnable) AND NOT (fbFileClose.bBusy) THEN
+		iLogState		:= 0;
+	END_IF
+
+		
+END_CASE
+
+
+
+
+
+
+
+
+
+]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

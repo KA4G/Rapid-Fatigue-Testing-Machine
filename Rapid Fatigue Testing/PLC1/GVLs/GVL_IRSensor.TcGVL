@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <GVL Name="GVL_IRSensor" Id="{b8dae840-23af-45ab-a882-d0c06c4192bc}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+VAR_GLOBAL
+	iIRRawValue 		AT %I* : INT; // raw analog signal from IR sensor
+	bIRHardwareAlarm 	AT %I* : BOOL; // error signal from IR sensor
+END_VAR]]></Declaration>
+  </GVL>
+</TcPlcObject>

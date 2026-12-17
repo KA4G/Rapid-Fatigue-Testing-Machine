@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <GVL Name="GVL_StepperCtrl" Id="{ed951615-1f9b-4061-b614-e3c89dc15b29}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+VAR_GLOBAL
+	
+// General commands
+	xEnable         : BOOL := FALSE;    // Enables AS1020 stepper motor
+    xAutoRun        : BOOL := FALSE;    // Enables PI force regulation
+    xReset          : BOOL := FALSE;    // Resets faults on EL7047
+
+// Load cell related variables
+	fTargetLoad 	: LREAL := 50.0; 	// force we wish to achieve on load cell, in Newtons
+	fLoadLive 		: LREAL := 0.0; 	// live force reading from load cell
+	fLoadDeadband 	: LREAL := 0.5; 	// hysteresis band for force signal
+	
+// PI controller related variables
+	fKp 			: LREAL := 366.7; 	// proportional gain K_p for controller
+	fTi				: LREAL := 1.0; 	// integral time in seconds
+	fTt				: LREAL := 1.0;		// tracking time in seconds
+	fCycleTime 		: LREAL := 0.005;	// cycle time for PLC in seconds, 5 ms
+	iMaxVelocity 	: INT := 6000;		// max safe velocity for stepper motor
+
+// Published variables
+	xActive 		: BOOL;
+	xInTargetBand	: BOOL; 			// true when live force is inside defined hysteresis band
+	xError			: BOOL;
+	fCurrentError	: LREAL; 			// live error
+	iCmdVelocity	: INT; 				// commanded velocity sent to EL7047
+	
+// Homing variables
+	bHomingSwitch	AT %I*	: BOOL;		// homing limit switch
+	bHomeSwitchPressed   : BOOL; 		// normalized signal (TRUE = pressed)
+	iHomingVelocity	: INT := -2000;		// homing speed
+	bHomingMode		: BOOL;				// TRUE means bypassing PI-control and use the homing velocity
+	nBackOffDelta	: UDINT := 60000;	// encoder delta for backing off homing switch
+	
+	nReturnDelta	: UDINT := (nBackOffDelta - 2000); // encoder delta for returning to near homing switch
+	
+	
+END_VAR
+]]></Declaration>
+  </GVL>
+</TcPlcObject>
