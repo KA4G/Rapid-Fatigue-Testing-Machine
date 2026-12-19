@@ -9,7 +9,7 @@
     "CACHEMAXAGE": "P30D",
     "CACHEMAXENTRYSIZE": 1048576,
     "CACHEMAXSIZE": 2097152,
-    "CERTIFICATE": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUQ4akNDQXRxZ0F3SUJBZ0lKQU1uVmFiZC8vd2JpTUEwR0NTcUdTSWIzRFFFQkN3VUFNRWt4Q3pBSkJnTlYKQkFZVEFrUkZNUnN3R1FZRFZRUUtEQkpVZDJsdVEwRlVJRWhOU1NCVFpYSjJaWEl4SFRBYkJnTlZCQU1NRkVSRgpVMHRVVDFBdE5GSlJRVWhUUVY5eWIyOTBNQjRYRFRJMk1USXdOREE0TlRZMU9Gb1hEVEk1TVRJd05EQXlOVFkxCk9Gb3dSREVMTUFrR0ExVUVCaE1DUkVVeEd6QVpCZ05WQkFvTUVsUjNhVzVEUVZRZ1NFMUpJRk5sY25abGNqRVkKTUJZR0ExVUVBd3dQUkVWVFMxUlBVQzAwVWxGQlNGTkJNSUlCSWpBTkJna3Foa2lHOXcwQkFRRUZBQU9DQVE4QQpNSUlCQ2dLQ0FRRUFtbFdDSk5ycjhRTEtyRm1yTnd2WFpaSjFWdXNwUTVBY0l0RnJUdUtQM2xnV1hSVnFLMTQ2CmE5c3VwUGdsN0FudGlneXZmTWNhT3k2TTBUblc2ZUNFTU41Um85UjgyNkZpWlVWRW1Ydyt6NjhNZWcxdHJKeUIKSFdYaVp5ZTNQVndKcWdiYTAvcmVhemlUd21kakNERmtUVnZwQUdtemJOUDVvVkJSNmF5YVhQdlpmckFuMG40Ywpjc2JmVzFRc1RxdFNvWENlSDhaeW5yekQ3eTV6aDE3cmNtZ2Y0cnZGMTZTTVFXRXF3ZXZIcnp3WEE3V0xkWkhUCm5YZDJyZ0gxY1FueXozbkdCUlJJZXh5bVZnNDJQbktGQm1uSGpMYzJtdUV1OW5XVG1jbElEWnIzZTlLV1IxNWUKTThiMUMwcjVzOHByRVpYOTY0VWpFS0xPbER6RllNbGVVd0lEQVFBQm80SGhNSUhlTUg0R0ExVWRFUVIzTUhXQwpDV3h2WTJGc2FHOXpkSWNFZndBQUFZY1FBQUFBQUFBQUFBQUFBQUFBQUFBQUFZSVBSRVZUUzFSUFVDMDBVbEZCClNGTkJnZzlFUlZOTFZFOVFMVFJTVVVGSVUwR0hCQW9iUDIrSEJLbitTaFNIRVA2QUFBQUFBQUFBMk1ZcGIrOUoKSUdTSEVQNkFBQUFBQUFBQTVOWDRJdHVKeXhrd0hRWURWUjBPQkJZRUZPUDNubXpjalhIMHFzWlErUGl2cmNpYgpRQVpjTUI4R0ExVWRJd1FZTUJhQUZETzE1em5mc0g5VzcvN3ROaDM4bzlBN2UzRHRNQXdHQTFVZEV3RUIvd1FDCk1BQXdEZ1lEVlIwUEFRSC9CQVFEQWdXZ01BMEdDU3FHU0liM0RRRUJDd1VBQTRJQkFRQm85YlUya0szdWYzc2sKRmxvOG9FZThXZ0NTSytqaW1IVERwenUwbVZhc1hOM3QwZXIrVTdUM3hLNWlIRGZ5Yk5mY01CNldwOUExNVBpZgpWTENuRGZETVFHZk96RFFQdmZKOTRqb2tCbEhkL3pKdnRWbnNpdVhETDNHVHFlL1ZnRHc3QUlmM0FtWFMrKytPCm12NWNPZDN1NUdkQjREbWRhNzB0K0FsNW5tQURuUHovZmtTRlB4SFhVSklFb2h1NUVwbmU3anVCVXEzSERraWgKT2ZNTFJyQ3JIUXlLN2NBalRXOVBtNUJUenZsT0hoK0lEby8wOGdhS2NxQklRdERCQ2RXa1ZMNzlITWlCSjdVawpOTHdrWTBFMlFjVmN5d29SenhWM0VaZ0FQcytaell5cWhUd1NBc01tZVNGckxuSTdvUEt2enN3bHRjREVaZW90CnpUZWVPdHhkCi0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0KLS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUQrakNDQXVLZ0F3SUJBZ0lKQU91bHpselN3YlVMTUEwR0NTcUdTSWIzRFFFQkN3VUFNRWt4Q3pBSkJnTlYKQkFZVEFrUkZNUnN3R1FZRFZRUUtEQkpVZDJsdVEwRlVJRWhOU1NCVFpYSjJaWEl4SFRBYkJnTlZCQU1NRkVSRgpVMHRVVDFBdE5GSlJRVWhUUVY5eWIyOTBNQjRYRFRJMk1USXdOREE0TlRZMU9Gb1hEVEk1TVRJd05EQXlOVFkxCk9Gb3dTVEVMTUFrR0ExVUVCaE1DUkVVeEd6QVpCZ05WQkFvTUVsUjNhVzVEUVZRZ1NFMUpJRk5sY25abGNqRWQKTUJzR0ExVUVBd3dVUkVWVFMxUlBVQzAwVWxGQlNGTkJYM0p2YjNRd2dnRWlNQTBHQ1NxR1NJYjNEUUVCQVFVQQpBNElCRHdBd2dnRUtBb0lCQVFEY043bTZKWFU0VmhWczZNQSsxREZsQ2JWcy9EdFNZbXFpK0F3R2FJWTIwOUVDCm80cHJhU0s5UUkxTnBjWHpmblVwR0x0OUF5RktsUjZhQzdCNGFuVW1iOXNBdWdmRERJM296NUpNZlk1S0VDZVcKdFBBUUVoRzk2M0wxR1RRRk1YQmtWVGNDTDN6L1N3aThkcUtYNVN5R2VqZy9KVytRbVh5OW81L3NRSmtyWkMxSwp1ZVd6UndhTWsxbWRZMUttbHpQOW9uOU5qc0JPY204SEZUWmRqb2Nic0pjaVBGS05DUExtWlRvNkxraktXbEtqCm9jL0hhVzRoRnl1WnFJQU5ieWdLdG9XcGJnZURJYnBaS214eU9YbkhsNmFIT28xY0RUbkFXaSt5WE9tcllBSC8Kdzg4ZDdhNkpEMWdpaEpkM1JkbnREUFkxQW8rd1JwTHQwcytNK2o4WEFnTUJBQUdqZ2VRd2dlRXdmZ1lEVlIwUgpCSGN3ZFlJSmJHOWpZV3hvYjNOMGh3Ui9BQUFCaHhBQUFBQUFBQUFBQUFBQUFBQUFBQUFCZ2c5RVJWTkxWRTlRCkxUUlNVVUZJVTBHQ0QwUkZVMHRVVDFBdE5GSlJRVWhUUVljRUNocy9iNGNFcWY1S0ZJY1Evb0FBQUFBQUFBRFkKeGlsdjcwa2daSWNRL29BQUFBQUFBQURrMWZnaTI0bkxHVEFkQmdOVkhRNEVGZ1FVTTdYbk9kK3dmMWJ2L3UwMgpIZnlqMER0N2NPMHdId1lEVlIwakJCZ3dGb0FVTTdYbk9kK3dmMWJ2L3UwMkhmeWowRHQ3Y08wd0R3WURWUjBUCkFRSC9CQVV3QXdFQi96QU9CZ05WSFE4QkFmOEVCQU1DQVFZd0RRWUpLb1pJaHZjTkFRRUxCUUFEZ2dFQkFKS3YKV1NocE5ORFdTY29sVDh6MVphQ3BPRy9UbUVYTTErNzNrUHZraFpGQjZzc2U5dlNWUFFZUGpyVWZzQ05jYTBBSgpnbHFoK3lHMHBOd0NPSXloQkx0ZnBVS1g4Ym5aMlNoblBmQ2cweVIrWGFJcWU1UWhKbWNkWE51NUY4TEVvblhLCjdUZ25Mb3JiS1h5SkxqdVdGNG5obFBLd2hwd3pjUVp4a2dWbFdLUzVDYk1WaVlMU3krOWo1cFluSElrb3ZkdXIKL1FXcFFOVDY4bHRubjlsQkdobTNERU9DWWZMUkNDTmlxNVc0NEZpV1A5Yy9PQmg0TWo3ZFNiOEdwRjFsTlozOAp0cnROY0lpNXpRNk9rRVJNV2g1bUowSThBMml1TTdmdG1HTWVMa0tIb1RoT0pVR0N3UFpNbGhjWU80WVI1cjdTCjhMMktsQldLRk9YZHE2SEdxQ1E9Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K",
+    "CERTIFICATE": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUQ4akNDQXRxZ0F3SUJBZ0lKQU5Pa25tYnlCTndlTUEwR0NTcUdTSWIzRFFFQkN3VUFNRWt4Q3pBSkJnTlYKQkFZVEFrUkZNUnN3R1FZRFZRUUtEQkpVZDJsdVEwRlVJRWhOU1NCVFpYSjJaWEl4SFRBYkJnTlZCQU1NRkVSRgpVMHRVVDFBdE5GSlJRVWhUUVY5eWIyOTBNQjRYRFRJMk1USXhPVEE0TXpNd00xb1hEVEk1TVRJeE9UQXlNek13Ck0xb3dSREVMTUFrR0ExVUVCaE1DUkVVeEd6QVpCZ05WQkFvTUVsUjNhVzVEUVZRZ1NFMUpJRk5sY25abGNqRVkKTUJZR0ExVUVBd3dQUkVWVFMxUlBVQzAwVWxGQlNGTkJNSUlCSWpBTkJna3Foa2lHOXcwQkFRRUZBQU9DQVE4QQpNSUlCQ2dLQ0FRRUF5eW1XK0VpRVM5Ukdla1Jzb3phaVUxKzhTbUhmbm1HOWpweGtMcHRPVmpjbUVMVm53QlJBCmFRTExjeTlnU1hpZDNGbUlMdjhGc3VkUXpQbTNLQVVRdERveWlHanpCRFVheFUyeHVkU0FvZkR1WUxDb2ExTkkKRkQzUE5IYzhwcGpkMzcxcHlIdmxpSUpxTzhnSjNCR24ycVArR3NpZE90RTM3ODB1VmtmanFOc2lZN0R2YWMybwpPSDRKajBOWm82cDZCZ2xLQmxBcHQrNlQ5L3FRR29RREd6bEVtMllMM0JIclJHcTVqUDM2ZmpDYk1OUFdtclc2CktPQnovMy93L2I5YnFFN25UdVhNZFpxSlF3K0hIdGtqamplaVI0M3pGTFhBbzZZT3pjd0hPOGtVSjNzOGZBSVoKVm40eG14d3h3SlpvL3h3V201ZnpXblZ2elVqaDVoemdwUUlEQVFBQm80SGhNSUhlTUg0R0ExVWRFUVIzTUhXQwpDV3h2WTJGc2FHOXpkSWNFZndBQUFZY1FBQUFBQUFBQUFBQUFBQUFBQUFBQUFZSVBSRVZUUzFSUFVDMDBVbEZCClNGTkJnZzlFUlZOTFZFOVFMVFJTVVVGSVUwR0hCQW9iUDIrSEJLbitTaFNIRVA2QUFBQUFBQUFBMk1ZcGIrOUoKSUdTSEVQNkFBQUFBQUFBQTVOWDRJdHVKeXhrd0hRWURWUjBPQkJZRUZKVElmUTFXSnE3cnREZm84dVBxcm9rWApYL0FmTUI4R0ExVWRJd1FZTUJhQUZBL3JLKzJCdzM1RG5kTEozNEdqNityeHI1OXJNQXdHQTFVZEV3RUIvd1FDCk1BQXdEZ1lEVlIwUEFRSC9CQVFEQWdXZ01BMEdDU3FHU0liM0RRRUJDd1VBQTRJQkFRQjR3a2NkYXczMkVHQjcKY3oweEE0NXJFYS9yRlk2eHJqeGpFb0hKVWlNQkVlV1ZNaXV5Y3kyTmVXdFk1ZEhtdE8yMEFJNXlLK2ZhQWNNYQpGNzQyUUJMaFp2RkNTM0FRMVlhZkNOM2JIYmxEc3lzQlVNL25TL0RRU0NLU0hjbEZxdk9oS2FYclJ0aWxtRUx3ClptcFR5WGJ1QVBPMUhOczRtZ1FOb1FuWXAwYTNwZ1Y0ZFFHN2Z5WHRWVFRwNGlzSlVGN20vRWVCM1dwRCtYMjUKUnhEb2hSalFHRDlkVHppbytTVDJSZUdheWxDUm1LRDBleW5yL1NtVkdxTFBxVUZPa1QwV2FvTFg2cFIwQ1ZoLwoxb2wyaFk5dGwvOXVrNUEyanNvcFUyN0o0cFBxSC8ycEkrODFSdmVoV0tJVlNHUzQxYVhQTGh4c3NLbDQ1ZDBZCkxxUXh3UGw2Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0KLS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUQrakNDQXVLZ0F3SUJBZ0lKQUozejlZaXV6TjdlTUEwR0NTcUdTSWIzRFFFQkN3VUFNRWt4Q3pBSkJnTlYKQkFZVEFrUkZNUnN3R1FZRFZRUUtEQkpVZDJsdVEwRlVJRWhOU1NCVFpYSjJaWEl4SFRBYkJnTlZCQU1NRkVSRgpVMHRVVDFBdE5GSlJRVWhUUVY5eWIyOTBNQjRYRFRJMk1USXhPVEE0TXpNd00xb1hEVEk1TVRJeE9UQXlNek13Ck0xb3dTVEVMTUFrR0ExVUVCaE1DUkVVeEd6QVpCZ05WQkFvTUVsUjNhVzVEUVZRZ1NFMUpJRk5sY25abGNqRWQKTUJzR0ExVUVBd3dVUkVWVFMxUlBVQzAwVWxGQlNGTkJYM0p2YjNRd2dnRWlNQTBHQ1NxR1NJYjNEUUVCQVFVQQpBNElCRHdBd2dnRUtBb0lCQVFDN2VPRGpYVERDMGUxbFgyYkVCb3JFUG5acjhlNTlCZml0ajEzR0ZXMGg4ZDlHCkJqSUloMjRoVDRSU2V4bVh4VWR3RDFJd0xmNDZnNmQwYWJWK2hQSC90Wi90MWx4L1hBSm5vRUl6STdySGJxeVYKeUdOOWdPUmk0MkRRSitWZnEyOGJXczQxbm5rUElLRTJ4blJnY2E1RFNsY29nV2NKblU0N2w5ZmF0NG4yeXRmUwo2cE1pN0oyVXJTYzJNdHFORFFqdjJ3c0E2eENsMm5wdzQ0b05wWXZZSkN0RW9YS0VVUVhsYUFPeG5zQU42dWRyCk5vRGdVTnRlb0RZR1JOM1QwRjJlcWRkSDdzUWtHQ2QzS3BZNTZrb2djRUlBZGNvQkxPYzB4Q3oxZ0plUWJDSTgKRG9EWkprQkx6UjFoYzROa1NYSm85TVM5Uk43akt2cExyRzBEL0NhQkFnTUJBQUdqZ2VRd2dlRXdmZ1lEVlIwUgpCSGN3ZFlJSmJHOWpZV3hvYjNOMGh3Ui9BQUFCaHhBQUFBQUFBQUFBQUFBQUFBQUFBQUFCZ2c5RVJWTkxWRTlRCkxUUlNVVUZJVTBHQ0QwUkZVMHRVVDFBdE5GSlJRVWhUUVljRUNocy9iNGNFcWY1S0ZJY1Evb0FBQUFBQUFBRFkKeGlsdjcwa2daSWNRL29BQUFBQUFBQURrMWZnaTI0bkxHVEFkQmdOVkhRNEVGZ1FVRCtzcjdZSERma09kMHNuZgpnYVByNnZHdm4yc3dId1lEVlIwakJCZ3dGb0FVRCtzcjdZSERma09kMHNuZmdhUHI2dkd2bjJzd0R3WURWUjBUCkFRSC9CQVV3QXdFQi96QU9CZ05WSFE4QkFmOEVCQU1DQVFZd0RRWUpLb1pJaHZjTkFRRUxCUUFEZ2dFQkFGZW4Kb2JIMFUwRVN4QWtKY2FydUg1QlgzalNicldWMndMaFUvV20weThYelJYN1pYZHJBa0RGbXQvZ2l0VDZ0aGswRgphemlzaGhUZWVnSDFGVlpvT0hTajZWTC9uemUrc2czRHdhMHNJUHA4K1pxWTI1aEY5RFNoZElrQjhpUmJDZksyClA5dnc3b05zanFWYTZJa3RRN1FaMFo5Q0tRRmNBdHhtdW9uYkxIVGk0Q25QanNKL2tWK3MySGdIM2JGbmFwL0gKS2VNVXU0NVZwVUU2Ykkxc3RBR1hCRGMzWmFvR2ZsZVNSTjZZdzYxaDhGN0tQa2htMVloSGdwRnhWdm1DWnUrKwpFZWhZL3hxUzJUeUk1MkNUSGdSS0Q4bklublRxeFEyb1B4T0JqMmgvWG4vdS9CR2N2WWRXb0NMalZFSnJwVUFRCmZXck14c2lDdHZKekdDWmhQbkE9Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K",
     "CERTIFICATEEXPIRATION": "P1095DT18H",
     "CHECKSUMENABLED": true,
     "CHUNKSIZE": 1048576,
@@ -36,7 +36,7 @@
     "DISCOVERY": 1,
     "ENDPOINTS": [
         "http://127.0.0.1:13000",
-        "http://127.0.0.1:3012"
+        "http://127.0.0.1:3014"
     ],
     "ETAGENABLED": true,
     "EXTENSIONS": {
@@ -68,7 +68,7 @@
                 "migrationVersion": "1.14"
             },
             "NAME": "TcHmiSqliteHistorize",
-            "PATH": "..\\..\\Packages\\Beckhoff.TwinCAT.HMI.SqliteHistorize.25.0.338\\runtimes\\win-x64\\native\\",
+            "PATH": "..\\..\\Packages\\Beckhoff.TwinCAT.HMI.SqliteHistorize.25.0.100\\runtimes\\win-x64\\native\\",
             "REQUIRED": false,
             "STARTUPTYPE": 1
         },
@@ -95,16 +95,7 @@
             "STARTUPTYPE": 1
         }
     },
-    "FILES": {
-        "/Properties/tchmicertificates.config.json": {
-            "ACCESS": 0,
-            "HTTPSTATUSCODE": "404"
-        },
-        "/Properties/tchmipublish.config.json": {
-            "ACCESS": 0,
-            "HTTPSTATUSCODE": "404"
-        }
-    },
+    "FILES": {},
     "FILESREGEX": [
         {
             "ENABLE_GZIP": true,
@@ -253,7 +244,7 @@
     "HTTP_FLOODPROTECTION": 100,
     "INITTIMEOUT": "PT10S",
     "KEEP_ALIVE": "PT40S",
-    "KEY": "LS0tLS1CRUdJTiBQUklWQVRFIEtFWS0tLS0tCk1JSUV2UUlCQURBTkJna3Foa2lHOXcwQkFRRUZBQVNDQktjd2dnU2pBZ0VBQW9JQkFRQ2FWWUlrMnV2eEFzcXMKV2FzM0M5ZGxrblZXNnlsRGtCd2kwV3RPNG8vZVdCWmRGV29yWGpwcjJ5NmsrQ1hzQ2UyS0RLOTh4eG83TG96UgpPZGJwNElRdzNsR2oxSHpib1dKbFJVU1pmRDdQcnd4NkRXMnNuSUVkWmVKbko3YzlYQW1xQnRyVCt0NXJPSlBDCloyTUlNV1JOVytrQWFiTnMwL21oVUZIcHJKcGMrOWwrc0NmU2ZoeHl4dDliVkN4T3ExS2hjSjRmeG5LZXZNUHYKTG5PSFh1dHlhQi9pdThYWHBJeEJZU3JCNjhldlBCY0R0WXQxa2RPZGQzYXVBZlZ4Q2ZMUGVjWUZGRWg3SEtaVwpEalkrY29VR2FjZU10emFhNFM3MmRaT1p5VWdObXZkNzBwWkhYbDR6eHZVTFN2bXp5bXNSbGYzcmhTTVFvczZVClBNVmd5VjVUQWdNQkFBRUNnZ0VBRExnb0xIbzJiV0lnVVNtYXRaQ3VSUTN4WTFaMVpWaDU4ci9icXZuaDdZVEkKL0tidXcrQTd5c1BPQ1lUMU4vQUg3T0JOOTg0L1dHT3k4Ym5MekNVS3pNZHltanBhN2xvZ214RFlZVXhTRmJMcgpKK3YxeS83Vk03QS82YkxtUGZpL2V5YWVSay9GYmJmM2tsTSsrY1pJVUx5am43c1daSUNDUGVXZ1ZEU2gyUDF2CnlSWkh2dlFDMEpDdFZqa3RtVXpBT0Zwak9jYzk4M21DYStlTUhYMUlzNmF2Z2RsU1REZFdZWjl2TFFOSksyMHMKeG9nbWQ3OVhIUk1WREdDdmRjbTE1UklzMXVEeTFhb3ZPM2VtZi9KMTFUend5QmV4NkFkQVM1SWZyUVVTN3VkKwp2bGEwc3MyTXNTRDlaeE1tNjBRcUlLK3ppUmhrUWJMNnYyWEdEY3R6WVFLQmdRRFdZMm9kcWYwUTZJdHBFbm1DCjBKNDh4UlhCYkdDdXg5WWJWK1VzL29vWVU1ZzdPcDNNMVhmcW1xNXVNQ1RxdmR4MnBab1pzRlZhMjNPMUgvNUgKY1Q2MCtRQ29TUklDSFBQdzBTRFNySkpwK1ZYT2pGWDJGdm5EN2pQeHhzalg5dVhYOFk4OUZMY1pXdHAvRXVmVwp3Q2JyUTNTUW9qd3UwcjNYNDJJWmcraUg2UUtCZ1FDNFNoazlGSEF6cGZsYmgyNTVFV3Q4SEI5UVRhbGlmWCtICkl6ams3SE04SlRydnJ5LzFKTlJMRS9KK3RHNDBDeVFmMG4wdnIyTEkwZWxxb3JFbzhYWmxzS0RORW1VZTFDWGMKVTBvVWI2VzBSV01Dd1JLdjM0UEJiUjJ6L1VnM3lFRSt2REJJblFBT3lHTkU0Z3ZvV1c4SCs4VzdXOHJMbTk4RwoveGRZckY0SzJ3S0JnUUNTeWE2MmNOVmM1bHZOcldDVk9OR2ZPaklUSldsdFFsWk9rbmZQdnRnK243M3pqOGJMCm9MMWlYRlppQzRTN1ZSUEdDTXppR2VIWE83cVZvVG94SUZDWENJWnlzdFVwclRrNUFYYy94L2pYcG1naDYrUlAKZ3B1d2t6L3RvdldSS1BObVQzYUxrOHRxQ05MaGZzaE9PWEpzVXR0VXpELzRyMEpjdHN0TVBRelJRUUtCZ0RNZgpPd2thbGxWOWdVTEd1dnFTdm9KYk9zU0lCcWp2cjJUSmZJcmtuTUxlZ1E3a1JpVjI1ZjA5dDFNMnNpdDF1N3VvCkpGb0tDUmswUWMvMitiWWw1WFlvSFROR0d3OEdRc3B2d0drUzM2QzJidFRnd2xKUGFybEpqNmZTWnlveVB3Y3MKSlNpL2hMaVZGaFNSc0VQd0swREhzdjVhWkZNL0ZndFcwQjhsRWFGcEFvR0FhdXE3eEtsNGNYR1gxRG1FdUFDVwp2TUtPajhrVGdYeW9Ocjk3TjNGWEx4UFBaMktYbHhZclowQjl3OUp1Z1FEMWVHRzdTblFtcW05d3phM3Q0RTZHCmRHeXVrSFQyMGJHaXN3K3Z4WnNOTG5NdzU2KzNOVEMvMm1aaFdRYWVLNm9oeDhFc2FFclRyMkxWSTJtVEg3OFQKWjBnT04rYUo0MWV6QTBQYUxVMTRsRDA9Ci0tLS0tRU5EIFBSSVZBVEUgS0VZLS0tLS0K",
+    "KEY": "LS0tLS1CRUdJTiBQUklWQVRFIEtFWS0tLS0tCk1JSUV2UUlCQURBTkJna3Foa2lHOXcwQkFRRUZBQVNDQktjd2dnU2pBZ0VBQW9JQkFRRExLWmI0U0lSTDFFWjYKUkd5ak5xSlRYN3hLWWQrZVliMk9uR1F1bTA1V055WVF0V2ZBRkVCcEFzdHpMMkJKZUozY1dZZ3Uvd1d5NTFETQorYmNvQlJDME9qS0lhUE1FTlJyRlRiRzUxSUNoOE81Z3NLaHJVMGdVUGM4MGR6eW1tTjNmdlduSWUrV0lnbW83CnlBbmNFYWZhby80YXlKMDYwVGZ2elM1V1IrT28yeUpqc085cHphZzRmZ21QUTFtanFub0dDVW9HVUNtMzdwUDMKK3BBYWhBTWJPVVNiWmd2Y0VldEVhcm1NL2ZwK01Kc3cwOWFhdGJvbzRIUC9mL0Q5djF1b1R1ZE81Y3gxbW9sRApENGNlMlNPT042SkhqZk1VdGNDanBnN056QWM3eVJRbmV6eDhBaGxXZmpHYkhESEFsbWovSEJhYmwvTmFkVy9OClNPSG1IT0NsQWdNQkFBRUNnZ0VBREhhaU5Od2FCWjdocmZtSm9wK2s2TEY4VnlIVytwdnJhWmJOakpCcGgxOTkKdmRPcktEejEwSnRqeU02MHZQMGh6aFZPQmZnT0xQSUU0blpGVnJhczFpbWwxUGwvUXhoUTZwN0FFdkxtNjBoaApEMXgzRUpKODN3VUZzNlhHK2o5eGlSclJKUVA0eWwyWno4NFBVTWxpZjBiRlBYWm1NdWdINHZXMjdJTWZnOG5GCm0vMFBSV01FOXIwOEJtRnIxcVdTWXYvT0FNR3NyOEtYaWszT3doNlJ3cEdXbjZ3Mkl0blJYYmJ4ZWk4NlpKR3AKcmdicUFicHFzdU96cFM4WXZLVXpaaW9pTm9waWV0NE5taVhvVlhIK0xTbjY3MmRzN0pwU2djMm1hSVdYNTZ4TwpUSEZjditpems0a001N2REemlZcHVGcU5hTGxlSEV3SzcwSHBqUzBaRVFLQmdRRDhTWCtDRHRDOThMVDNqSzNOCmpZMjc3L0NVNUR3K0FVQzdpWFYrcmw2ajBKcEg5cGdqaStSQTNMeVBHSnh4Uzd2SHl1QjZHOU9zSHJyQW0vNUsKQ1lwcm1uUG5VYnVPNzJ2aFBhVDNjNHpFdnJYQjJkcHdUYlFwR250NzM1Q1JMckkya0pqOEVaeXBFR2NTT0U1UwpKK2NlRG9KNGcrVHhaclBvMGVsQkE4NXZyUUtCZ1FET0p3TTNKQVRpUmR6Uy8yZG0xVHdKTjNzdHdrMGltcjJOCnY4YnZPL3ppS2ZkU1pVUzhGbjR5ODN6dkVoNlVBTEViNE80cmRUV2hsWGk2bjNpK0xlNVNIc0k5R3NSY2RCakoKVDBidjI0ckxiWWtRdzZOQXowU2lJU1UyUGh4Y2VCeUFwRThHblU1MERCdDg3LzFmWlJ4d0QzOE1oRmM3aU5hTwpnaFcvVUh2ejJRS0JnUURtNXlZS2xTQzhGeWlxUVZsNWZvc3diV1NXQVdhWm9XL3J0TjJTdW1qb0thNXJHdWtYCjc1dFRPalJpQzdaemcwczBpeHgwNWk4UG8zaHRmTmg2VHMwZnV0ZEY2ZXB0NGZlc3lVekpKanE2ZjRtL0NITUMKd2p1WU95SzF0MktMWGwvQnpRb1grczZWZGV2QUkwU2JzT1c0L3JLdk5wZzkwUy9zY09LNW5KQSthUUtCZ0dkOAptQldmSkVCK2Q2c0lBVjFTMzg5MHBZWkVDcnE3V1RxR01oUTRWZXNteS92MTBEcG5SRFRKbkViYkhyU0hZR0V4CldmNUEyWXBpNFhjMXhNUWJoSTUrMkYwYVNjWnJsV0hCUlVmMU9zaUNGUk53VWt5ZmY4R3Z4K0ZoN3BUUXl1WWQKRlhxcGp3K2NZRlFvbVZYQkNUU0w0dWhpcXZPODdwQWRaMU5oME1lSkFvR0FTWG5hR0RwSURoVSt5Ynlrd2NzZwpDWlNNdzhmOWtLTHAxZTdKM1BHRFZIUDc0Vi84aWV0eVA3RXkzWnFTWFE5RnZFMVZIalF1Q05rVjdQYlQ5ZVJuCjFPbjF3RUNGakdZb3J6UWxhUnVOYXVvZFBGbkZ5ckN1MUpYWTRmeUJMTXEzU3JaRTV3MUMwWnY3U2NoVjBsZXYKdGgzc25TTk0rNXRwdUZQTGRicmF2ejg9Ci0tLS0tRU5EIFBSSVZBVEUgS0VZLS0tLS0K",
     "KEYPASSWORD": "",
     "MAXCONNECTIONSPERCLIENT": 32,
     "MAXHTTPHEADERSIZE": 32768,
@@ -269,8 +260,8 @@
     "REQUIREAUTH": 1,
     "REQUIRE_CLIENT_CERTIFICATE": false,
     "SAMESITE_ATTRIBUTE": 2,
-    "SELFSIGNEDROOTCA": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUQrakNDQXVLZ0F3SUJBZ0lKQU91bHpselN3YlVMTUEwR0NTcUdTSWIzRFFFQkN3VUFNRWt4Q3pBSkJnTlYKQkFZVEFrUkZNUnN3R1FZRFZRUUtEQkpVZDJsdVEwRlVJRWhOU1NCVFpYSjJaWEl4SFRBYkJnTlZCQU1NRkVSRgpVMHRVVDFBdE5GSlJRVWhUUVY5eWIyOTBNQjRYRFRJMk1USXdOREE0TlRZMU9Gb1hEVEk1TVRJd05EQXlOVFkxCk9Gb3dTVEVMTUFrR0ExVUVCaE1DUkVVeEd6QVpCZ05WQkFvTUVsUjNhVzVEUVZRZ1NFMUpJRk5sY25abGNqRWQKTUJzR0ExVUVBd3dVUkVWVFMxUlBVQzAwVWxGQlNGTkJYM0p2YjNRd2dnRWlNQTBHQ1NxR1NJYjNEUUVCQVFVQQpBNElCRHdBd2dnRUtBb0lCQVFEY043bTZKWFU0VmhWczZNQSsxREZsQ2JWcy9EdFNZbXFpK0F3R2FJWTIwOUVDCm80cHJhU0s5UUkxTnBjWHpmblVwR0x0OUF5RktsUjZhQzdCNGFuVW1iOXNBdWdmRERJM296NUpNZlk1S0VDZVcKdFBBUUVoRzk2M0wxR1RRRk1YQmtWVGNDTDN6L1N3aThkcUtYNVN5R2VqZy9KVytRbVh5OW81L3NRSmtyWkMxSwp1ZVd6UndhTWsxbWRZMUttbHpQOW9uOU5qc0JPY204SEZUWmRqb2Nic0pjaVBGS05DUExtWlRvNkxraktXbEtqCm9jL0hhVzRoRnl1WnFJQU5ieWdLdG9XcGJnZURJYnBaS214eU9YbkhsNmFIT28xY0RUbkFXaSt5WE9tcllBSC8Kdzg4ZDdhNkpEMWdpaEpkM1JkbnREUFkxQW8rd1JwTHQwcytNK2o4WEFnTUJBQUdqZ2VRd2dlRXdmZ1lEVlIwUgpCSGN3ZFlJSmJHOWpZV3hvYjNOMGh3Ui9BQUFCaHhBQUFBQUFBQUFBQUFBQUFBQUFBQUFCZ2c5RVJWTkxWRTlRCkxUUlNVVUZJVTBHQ0QwUkZVMHRVVDFBdE5GSlJRVWhUUVljRUNocy9iNGNFcWY1S0ZJY1Evb0FBQUFBQUFBRFkKeGlsdjcwa2daSWNRL29BQUFBQUFBQURrMWZnaTI0bkxHVEFkQmdOVkhRNEVGZ1FVTTdYbk9kK3dmMWJ2L3UwMgpIZnlqMER0N2NPMHdId1lEVlIwakJCZ3dGb0FVTTdYbk9kK3dmMWJ2L3UwMkhmeWowRHQ3Y08wd0R3WURWUjBUCkFRSC9CQVV3QXdFQi96QU9CZ05WSFE4QkFmOEVCQU1DQVFZd0RRWUpLb1pJaHZjTkFRRUxCUUFEZ2dFQkFKS3YKV1NocE5ORFdTY29sVDh6MVphQ3BPRy9UbUVYTTErNzNrUHZraFpGQjZzc2U5dlNWUFFZUGpyVWZzQ05jYTBBSgpnbHFoK3lHMHBOd0NPSXloQkx0ZnBVS1g4Ym5aMlNoblBmQ2cweVIrWGFJcWU1UWhKbWNkWE51NUY4TEVvblhLCjdUZ25Mb3JiS1h5SkxqdVdGNG5obFBLd2hwd3pjUVp4a2dWbFdLUzVDYk1WaVlMU3krOWo1cFluSElrb3ZkdXIKL1FXcFFOVDY4bHRubjlsQkdobTNERU9DWWZMUkNDTmlxNVc0NEZpV1A5Yy9PQmg0TWo3ZFNiOEdwRjFsTlozOAp0cnROY0lpNXpRNk9rRVJNV2g1bUowSThBMml1TTdmdG1HTWVMa0tIb1RoT0pVR0N3UFpNbGhjWU80WVI1cjdTCjhMMktsQldLRk9YZHE2SEdxQ1E9Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K",
-    "SELFSIGNEDROOTCAKEY": "LS0tLS1CRUdJTiBQUklWQVRFIEtFWS0tLS0tCk1JSUV2d0lCQURBTkJna3Foa2lHOXcwQkFRRUZBQVNDQktrd2dnU2xBZ0VBQW9JQkFRRGNON202SlhVNFZoVnMKNk1BKzFERmxDYlZzL0R0U1ltcWkrQXdHYUlZMjA5RUNvNHByYVNLOVFJMU5wY1h6Zm5VcEdMdDlBeUZLbFI2YQpDN0I0YW5VbWI5c0F1Z2ZEREkzb3o1Sk1mWTVLRUNlV3RQQVFFaEc5NjNMMUdUUUZNWEJrVlRjQ0wzei9Td2k4CmRxS1g1U3lHZWpnL0pXK1FtWHk5bzUvc1FKa3JaQzFLdWVXelJ3YU1rMW1kWTFLbWx6UDlvbjlOanNCT2NtOEgKRlRaZGpvY2JzSmNpUEZLTkNQTG1aVG82TGtqS1dsS2pvYy9IYVc0aEZ5dVpxSUFOYnlnS3RvV3BiZ2VESWJwWgpLbXh5T1huSGw2YUhPbzFjRFRuQVdpK3lYT21yWUFIL3c4OGQ3YTZKRDFnaWhKZDNSZG50RFBZMUFvK3dScEx0CjBzK00rajhYQWdNQkFBRUNnZ0VBVVdDZVYzVmtIYzloMTM4akc1U2FORFlrUHdQdWdBRXlXc3JDMXRObFZYbHMKc1VieDdjTktQUmxQbmpQMk5JYTBrTjA4MjNOK3ArcjNCZ0h2MG0rMG51R1MwbS9zVWwyZlN6cjVXeDdDcUFmVQpPVkxmcTNDaDhjYkNFbVNmM3BOb2J3czJhcTVWeUpsWHZ4MHY5R1dSMEpmMWxSQW1iQTdzRThBVlp0NXdPNkgzClRJUi8rYitvM3FReEQrRzJ2L1dCdDZyUXNhZE1tbWJybkwzMGxYbGwvS0tQdy90Q2JQZitESWVLaGNSVko1c1IKMExRMU5xOGR2em1GZU1URUNadDdHaTlDczlmSXZLb3p1ckdqbEUrOXI3YlkzS1AzSlRBdm5qWnVOVFRXWk1Yagp1S0NiYmJFSHA3K0RFcnUrOTVxYmh1SzdlbldjMWNaMGlaNHVEMXE0VVFLQmdRRC9vNE5uaXZib2VUMTZwcmhjCkRVSlVOZS8zNFJiMDJMOTVBdlZLaWU5UzJidkg5cGFyaDBIenROeHpxYTh5dDl3Z084WDlydjM2L2YrOHU3SmcKdHBVUTlRbUo0RzF6a2J6UGhxNlk0L2RYVnJzcXlqaDdmaER5amFTOXdrTjkxSmRGSmFWKzVFVlBPcHQ3cVJsMgpCTjc3YVRMN3piTUVKVE5RRkg1U21oU3JkUUtCZ1FEY2gyVzNuZTBGakdhREpXY3RkczRhRGVHQVMwd2ROMkVxClIrM3QzTHZtQ05PaVl6SVJrb0t6SHgvaDdiaDBOeENtRitHQ01XZSsxeWpqYitXMVQ4dTZUSTRBalNyUDVSbm4KWGQvOXNOcEoycUFqMXBTUFpGaHlGdTI0QVFXK01FQkpXZ1VSOEphcHJGNzhiL1dzT2FtL2tjMVBodWZLZ2k2bwpMYTBkcGhVSzJ3S0JnUUROVStsMG5pSnBZUkFuVm9mWHIvS3BydFQ2dFRsNkdpbllxYTZaV3liMTFkckU1dVBvCkMvREdMV3V3SHdlUVppc1JYTkZQVEdIRldvUXhkRlQyNTAvZDJlTDZjbCtYSnVTUGp5N25zSnIyOUx2S3g3Z00KUUpxZUozUzkwYTNpQUlJcjBPd1hlb1BNK2xidVFVa3BDUXFNeHRkamRybWx4N2RxUjd1YTN4VmhEUUtCZ1FDMwo2VmJqNVptb21lbFlEOVpYTFJBKzNEcW1ZcVZNYkVYbEcrMktCQjdUZmFMNWR4NW5WemNXcUt0UElKQkdvekdJClFydzNkbnBkeGxQOE1QSngzZVU2TGVQekE4ZWpieDNHUFJ5ekZrMUZjRVZDL2c0UTg0OXJQa0hyeFRhRDRQdUwKOEwzdnN5UUN4cFRFazU1ZmpndEpqdytZOWhuU1lmVUZIbXFVSWxERUp3S0JnUUNKT2lWRkZYMXRMdXc5YTVSYQpGejIzeDVyNTA2bm5LcWlOSEJaZXZXK2ptbHN4dHR3T3hEaW5qSnJjcEtYSk5ES2h2ZjJGbGV1Z1RhMzJ3a1B3ClFhenFjR2FPRkh1bGFEUWpiNWR2blBGQ1dFVE1GRHVDWTRxMDJTUmpBeER4c0ZRajM2dk1NeEFHcEltaTB1V1kKWVNWeEFEY3B4NEVINDFrb3VmeFVxSEI2NUE9PQotLS0tLUVORCBQUklWQVRFIEtFWS0tLS0tCg==",
+    "SELFSIGNEDROOTCA": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUQrakNDQXVLZ0F3SUJBZ0lKQUozejlZaXV6TjdlTUEwR0NTcUdTSWIzRFFFQkN3VUFNRWt4Q3pBSkJnTlYKQkFZVEFrUkZNUnN3R1FZRFZRUUtEQkpVZDJsdVEwRlVJRWhOU1NCVFpYSjJaWEl4SFRBYkJnTlZCQU1NRkVSRgpVMHRVVDFBdE5GSlJRVWhUUVY5eWIyOTBNQjRYRFRJMk1USXhPVEE0TXpNd00xb1hEVEk1TVRJeE9UQXlNek13Ck0xb3dTVEVMTUFrR0ExVUVCaE1DUkVVeEd6QVpCZ05WQkFvTUVsUjNhVzVEUVZRZ1NFMUpJRk5sY25abGNqRWQKTUJzR0ExVUVBd3dVUkVWVFMxUlBVQzAwVWxGQlNGTkJYM0p2YjNRd2dnRWlNQTBHQ1NxR1NJYjNEUUVCQVFVQQpBNElCRHdBd2dnRUtBb0lCQVFDN2VPRGpYVERDMGUxbFgyYkVCb3JFUG5acjhlNTlCZml0ajEzR0ZXMGg4ZDlHCkJqSUloMjRoVDRSU2V4bVh4VWR3RDFJd0xmNDZnNmQwYWJWK2hQSC90Wi90MWx4L1hBSm5vRUl6STdySGJxeVYKeUdOOWdPUmk0MkRRSitWZnEyOGJXczQxbm5rUElLRTJ4blJnY2E1RFNsY29nV2NKblU0N2w5ZmF0NG4yeXRmUwo2cE1pN0oyVXJTYzJNdHFORFFqdjJ3c0E2eENsMm5wdzQ0b05wWXZZSkN0RW9YS0VVUVhsYUFPeG5zQU42dWRyCk5vRGdVTnRlb0RZR1JOM1QwRjJlcWRkSDdzUWtHQ2QzS3BZNTZrb2djRUlBZGNvQkxPYzB4Q3oxZ0plUWJDSTgKRG9EWkprQkx6UjFoYzROa1NYSm85TVM5Uk43akt2cExyRzBEL0NhQkFnTUJBQUdqZ2VRd2dlRXdmZ1lEVlIwUgpCSGN3ZFlJSmJHOWpZV3hvYjNOMGh3Ui9BQUFCaHhBQUFBQUFBQUFBQUFBQUFBQUFBQUFCZ2c5RVJWTkxWRTlRCkxUUlNVVUZJVTBHQ0QwUkZVMHRVVDFBdE5GSlJRVWhUUVljRUNocy9iNGNFcWY1S0ZJY1Evb0FBQUFBQUFBRFkKeGlsdjcwa2daSWNRL29BQUFBQUFBQURrMWZnaTI0bkxHVEFkQmdOVkhRNEVGZ1FVRCtzcjdZSERma09kMHNuZgpnYVByNnZHdm4yc3dId1lEVlIwakJCZ3dGb0FVRCtzcjdZSERma09kMHNuZmdhUHI2dkd2bjJzd0R3WURWUjBUCkFRSC9CQVV3QXdFQi96QU9CZ05WSFE4QkFmOEVCQU1DQVFZd0RRWUpLb1pJaHZjTkFRRUxCUUFEZ2dFQkFGZW4Kb2JIMFUwRVN4QWtKY2FydUg1QlgzalNicldWMndMaFUvV20weThYelJYN1pYZHJBa0RGbXQvZ2l0VDZ0aGswRgphemlzaGhUZWVnSDFGVlpvT0hTajZWTC9uemUrc2czRHdhMHNJUHA4K1pxWTI1aEY5RFNoZElrQjhpUmJDZksyClA5dnc3b05zanFWYTZJa3RRN1FaMFo5Q0tRRmNBdHhtdW9uYkxIVGk0Q25QanNKL2tWK3MySGdIM2JGbmFwL0gKS2VNVXU0NVZwVUU2Ykkxc3RBR1hCRGMzWmFvR2ZsZVNSTjZZdzYxaDhGN0tQa2htMVloSGdwRnhWdm1DWnUrKwpFZWhZL3hxUzJUeUk1MkNUSGdSS0Q4bklublRxeFEyb1B4T0JqMmgvWG4vdS9CR2N2WWRXb0NMalZFSnJwVUFRCmZXck14c2lDdHZKekdDWmhQbkE9Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K",
+    "SELFSIGNEDROOTCAKEY": "LS0tLS1CRUdJTiBQUklWQVRFIEtFWS0tLS0tCk1JSUV2QUlCQURBTkJna3Foa2lHOXcwQkFRRUZBQVNDQktZd2dnU2lBZ0VBQW9JQkFRQzdlT0RqWFREQzBlMWwKWDJiRUJvckVQblpyOGU1OUJmaXRqMTNHRlcwaDhkOUdCaklJaDI0aFQ0UlNleG1YeFVkd0QxSXdMZjQ2ZzZkMAphYlYraFBIL3RaL3QxbHgvWEFKbm9FSXpJN3JIYnF5VnlHTjlnT1JpNDJEUUorVmZxMjhiV3M0MW5ua1BJS0UyCnhuUmdjYTVEU2xjb2dXY0puVTQ3bDlmYXQ0bjJ5dGZTNnBNaTdKMlVyU2MyTXRxTkRRanYyd3NBNnhDbDJucHcKNDRvTnBZdllKQ3RFb1hLRVVRWGxhQU94bnNBTjZ1ZHJOb0RnVU50ZW9EWUdSTjNUMEYyZXFkZEg3c1FrR0NkMwpLcFk1NmtvZ2NFSUFkY29CTE9jMHhDejFnSmVRYkNJOERvRFpKa0JMelIxaGM0TmtTWEpvOU1TOVJON2pLdnBMCnJHMEQvQ2FCQWdNQkFBRUNnZ0VBSWx5WVdjdzN0d25MMmNBWUFiZVNRVUNTcTV2clF1S3dqejFmS29LOFgxT3EKUVRjNi9mbTJ5NmU3d1BON3dDZ0NmVTF0bXRPZlRNSGJWRmpZMGFFVUN6TFM1c0RhOE9RZ003YTUwNDVKdXFxMApPdnNCRTF5bjMrRTkya0ZweHpTUXQ2S1g5OWQ5YUhLcVlmUVRtaWJVRWxUaXIxT3ltMTVJRzkrcnlwVElGcUlNCk1nYVFoUVpYcTNRUFA3TVFvNnBUeUpzWVRnR0czMzFNVGpoQ1drcTJLbkVxMVVGVS9UODJzc21UVkNET1dHQXAKdlkwWnlLWHRCa0s2VXdySlFGV2k2TUxIckdrbW5yNVBYSk0vRmhKRUFia2dCaHM1UjhUbnp2QjlDc21ZY1BZUgpmOU5jOGFjeXRGK09NN3NydTUzbHFiVWxDU1FaNlhJdytoVTFVZDJqelFLQmdRRHdHMC9XZklTVkIvaEZYMC9XCldsV1dzU2dCZnJrc2NwMG5jZWRxZmhyYkJneFd5QWNBN3ptWXBzSkEyZmhvQTcvdjBoWmovUE5NUmptNDBUeTMKZmtxTmFmRE8vTnUxVWFQb05DcG9FMFJ2Rm85dllublhjb0R1M0QzZ2xsVnlEMm1CcWhJOE9weXI4eGp6MG5xegpYOG9VWVRiRmtYRmJHcTIwL1F3dGU4Y2pKUUtCZ1FESDRhaEUwQ2lnbHoyQm80VHB5Y1M0R2JIRUE4TWdodzNwCkNqR0FmWEVJVCtUQVAyb0xrcVdpZmQ0bmhrdVlMYWwvTXZ1QXlVUFZDKzE5cE1RZDcwc2diaVNPV0NjZ25wZ0cKNnBaYXJMdWFPRHZCQTUvYzBkVEx6WFhSelpDZDREZ3pOayt2dkh1RVVaU0VzN1hoQmYzczdCRmZoU1BmMFBLbApXT1RxaU5wRkxRS0JnQ2tZYzV6QmFTdmMxbGlCVExmaWREMjdpcDVlNHpEQldUYVVIMGl4MXNUZ0R5S1hUK09RCkRtcWJPQ3BEWkduaEltdllxRzVxci9YQkcwWVB3ZldpRHY2UFFHRWRGRG0vaEc5TTVta3p5d1c4ZGNaWnM0TDEKblMzRTBtNXJMS3ErQ28vZjNRa2ord2JQTDlramtFNjlPV2d0ajJOWFZuQ0NhM0xMME5iRUZieGxBb0dBVTd3dQpJUDNQTjArRW5jMmgvY3JnRlh2Mkk3YXJ4UEd2R3lTQkRtSCt1MHUwK2ZEVy9SZ25PWVpmVGRHTjA2ZTFiU3N2CmY0bFJXR3dSeHVRQ29NUEJoa2wrR1AvSERIeEVGZ21xaVR2NXI2YkZLWnZhR2NqeHk1czhNM05abFRuOGNUL2MKYkRPYXp4amFEaW0zRlJqTWdyZDJvN3lFQmR4aittN2VIMzdMYWRVQ2dZQWhvZU14NnJQSFZuK0QvdVErWUJITgpIT09IZjRwd1Z5K1drcjI3c0ZFSlJ1VmZhdTJyTm0rYUhDMmVlSVIyano0WUJJbnRJWTRxbm9EU3MrMDAvcUY3ClFMdk41M2JOTzJGdEsvdG55MDl5Wm9oYXo3eXFaV2Z6dXd3RTB0bWRIUXdka0xiN294YjNETkZ0UTlQZzBRNTIKT0ZPM21FUzFFT2NBTzRaOHNoeVdEUT09Ci0tLS0tRU5EIFBSSVZBVEUgS0VZLS0tLS0K",
     "SESSIONSTORAGE": {},
     "SHOW_CONFIGURATION_HINTS": true,
     "SHOW_MAINTENANCE_MODE": true,
@@ -804,6 +795,23 @@
             },
             "USEMAPPING": true
         },
+        "ADS.PLC1.GVL_HMI.bParamsValid": {
+            "ACCESS": 3,
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "MAPPING": "PLC1::GVL_HMI::bParamsValid",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    {
+                        "comment": "TRUE if the entered parameters are all valid"
+                    }
+                ]
+            },
+            "USEMAPPING": true
+        },
         "ADS.PLC1.GVL_HMI.bThicknessValid": {
             "ACCESS": 3,
             "DOMAIN": "ADS",
@@ -974,18 +982,18 @@
             },
             "USEMAPPING": true
         },
-        "ADS.PLC1.GVL_HMI.iDesFrequency": {
+        "ADS.PLC1.GVL_HMI.fValidSpecThickness": {
             "ACCESS": 3,
             "DOMAIN": "ADS",
             "DYNAMIC": true,
-            "MAPPING": "PLC1::GVL_HMI::iDesFrequency",
+            "MAPPING": "PLC1::GVL_HMI::fValidSpecThickness",
             "SCHEMA": {
                 "allOf": [
                     {
-                        "$ref": "tchmi:general#/definitions/DINT"
+                        "$ref": "tchmi:general#/definitions/LREAL"
                     },
                     {
-                        "comment": "desired testing frequency in Hz"
+                        "comment": "checked specimen thickness"
                     }
                 ]
             },
@@ -1036,24 +1044,7 @@
                         "$ref": "tchmi:general#/definitions/DINT"
                     },
                     {
-                        "comment": "setpoint for testing force"
-                    }
-                ]
-            },
-            "USEMAPPING": true
-        },
-        "ADS.PLC1.GVL_HMI.iTestingFreqSetPoint": {
-            "ACCESS": 3,
-            "DOMAIN": "ADS",
-            "DYNAMIC": true,
-            "MAPPING": "PLC1::GVL_HMI::iTestingFreqSetPoint",
-            "SCHEMA": {
-                "allOf": [
-                    {
-                        "$ref": "tchmi:general#/definitions/DINT"
-                    },
-                    {
-                        "comment": "frequency setpoint after evaluation"
+                        "comment": "setpoint for testing force, pos. peak"
                     }
                 ]
             },
@@ -1120,6 +1111,40 @@
             },
             "USEMAPPING": true
         },
+        "ADS.PLC1.GVL_Safety.bEmergencyStopBtn": {
+            "ACCESS": 3,
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "MAPPING": "PLC1::GVL_Safety::bEmergencyStopBtn",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    {
+                        "comment": "emergency stop button"
+                    }
+                ]
+            },
+            "USEMAPPING": true
+        },
+        "ADS.PLC1.GVL_Safety.bSafetySwitch": {
+            "ACCESS": 3,
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "MAPPING": "PLC1::GVL_Safety::bSafetySwitch",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    {
+                        "comment": "switch for controlling if the protective guard is lowered"
+                    }
+                ]
+            },
+            "USEMAPPING": true
+        },
         "ADS.PLC1.MAIN.IRSensor.rSpecTemperature": {
             "ACCESS": 3,
             "DOMAIN": "ADS",
@@ -1132,7 +1157,7 @@
                     },
                     {
                         "comment": "calculated specimen temperature in celsius",
-                        "propertyOrder": 15
+                        "propertyOrder": 16
                     }
                 ]
             },
@@ -1150,7 +1175,7 @@
                     },
                     {
                         "comment": "starting temperature value",
-                        "propertyOrder": 14
+                        "propertyOrder": 15
                     }
                 ]
             },
@@ -1168,6 +1193,40 @@
                     },
                     {
                         "comment": "TRUE when button to close Test Aborted pop-up is pressed"
+                    }
+                ]
+            },
+            "USEMAPPING": true
+        },
+        "ADS.PLC1.MAIN.bCounting": {
+            "ACCESS": 3,
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "MAPPING": "PLC1::MAIN::bCounting",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    {
+                        "comment": "TRUE when we should be counting cycles"
+                    }
+                ]
+            },
+            "USEMAPPING": true
+        },
+        "ADS.PLC1.MAIN.bEStopBtnPress": {
+            "ACCESS": 3,
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "MAPPING": "PLC1::MAIN::bEStopBtnPress",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    {
+                        "comment": "emergency stop button pressed"
                     }
                 ]
             },
@@ -1312,6 +1371,40 @@
             },
             "USEMAPPING": true
         },
+        "ADS.PLC1.MAIN.bSpecimenMounted": {
+            "ACCESS": 3,
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "MAPPING": "PLC1::MAIN::bSpecimenMounted",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    {
+                        "comment": "TRUE when specimen is confirmed mounted"
+                    }
+                ]
+            },
+            "USEMAPPING": true
+        },
+        "ADS.PLC1.MAIN.bSpecimenOverheated": {
+            "ACCESS": 3,
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "MAPPING": "PLC1::MAIN::bSpecimenOverheated",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    {
+                        "comment": "TRUE if specimen becomes too hot"
+                    }
+                ]
+            },
+            "USEMAPPING": true
+        },
         "ADS.PLC1.MAIN.bStartTestBtn": {
             "ACCESS": 3,
             "DOMAIN": "ADS",
@@ -1339,6 +1432,57 @@
             },
             "USEMAPPING": true
         },
+        "ADS.PLC1.MAIN.bTestAbort": {
+            "ACCESS": 3,
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "MAPPING": "PLC1::MAIN::bTestAbort",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    {
+                        "comment": "TRUE if test is aborted"
+                    }
+                ]
+            },
+            "USEMAPPING": true
+        },
+        "ADS.PLC1.MAIN.bTestDone": {
+            "ACCESS": 3,
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "MAPPING": "PLC1::MAIN::bTestDone",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    {
+                        "comment": "turns TRUE when the test is complete"
+                    }
+                ]
+            },
+            "USEMAPPING": true
+        },
+        "ADS.PLC1.MAIN.fCurrentForce": {
+            "ACCESS": 3,
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "MAPPING": "PLC1::MAIN::fCurrentForce",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/LREAL"
+                    },
+                    {
+                        "comment": "live force reading from load cell"
+                    }
+                ]
+            },
+            "USEMAPPING": true
+        },
         "ADS.PLC1.MAIN.fRunningForceAvg": {
             "ACCESS": 3,
             "DOMAIN": "ADS",
@@ -1361,63 +1505,26 @@
                     },
                     {
                         "comment": "TRUE when the CSV file is open",
-                        "propertyOrder": 7
+                        "propertyOrder": 8
                     }
                 ]
             },
             "USEMAPPING": true
         },
-        "ADS.PLC1.MAIN.iDesiredCycles": {
+        "ADS.PLC1.MAIN.iState": {
             "ACCESS": 3,
             "DOMAIN": "ADS",
             "DYNAMIC": true,
-            "MAPPING": "PLC1::MAIN::iDesiredCycles",
+            "MAPPING": "PLC1::MAIN::iState",
             "SCHEMA": {
                 "allOf": [
                     {
                         "$ref": "tchmi:general#/definitions/DINT"
                     },
                     {
-                        "comment": "desired no. of fatigue cycles to be completed"
+                        "comment": "state of state machine"
                     }
                 ]
-            },
-            "USEMAPPING": true
-        },
-        "ADS.PLC1.MAIN.iDesiredFrequency": {
-            "ACCESS": 3,
-            "DOMAIN": "ADS",
-            "DYNAMIC": true,
-            "MAPPING": "PLC1::MAIN::iDesiredFrequency",
-            "SCHEMA": {
-                "allOf": [
-                    {
-                        "$ref": "tchmi:general#/definitions/DINT"
-                    },
-                    {
-                        "comment": "desired testing frequency in Hz"
-                    }
-                ]
-            },
-            "USEMAPPING": true
-        },
-        "ADS.PLC1.MAIN.iHeartbeat": {
-            "ACCESS": 3,
-            "DOMAIN": "ADS",
-            "DYNAMIC": true,
-            "MAPPING": "PLC1::MAIN::iHeartbeat",
-            "SCHEMA": {
-                "$ref": "tchmi:general#/definitions/DINT"
-            },
-            "USEMAPPING": true
-        },
-        "ADS.PLC1.MAIN.iRemainingTime": {
-            "ACCESS": 3,
-            "DOMAIN": "ADS",
-            "DYNAMIC": true,
-            "MAPPING": "PLC1::MAIN::iRemainingTime",
-            "SCHEMA": {
-                "$ref": "tchmi:general#/definitions/DINT"
             },
             "USEMAPPING": true
         },
@@ -1439,6 +1546,60 @@
             },
             "USEMAPPING": true
         },
+        "ADS.PLC1.MAIN.machineLoadCell.fFilteredLoad": {
+            "ACCESS": 3,
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "MAPPING": "PLC1::MAIN::machineLoadCell::fFilteredLoad",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/LREAL"
+                    },
+                    {
+                        "comment": "filtered load value",
+                        "propertyOrder": 24
+                    }
+                ]
+            },
+            "USEMAPPING": true
+        },
+        "ADS.PLC1.MAIN.machineLoadCell.fRunningAvgPeak": {
+            "ACCESS": 3,
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "MAPPING": "PLC1::MAIN::machineLoadCell::fRunningAvgPeak",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/LREAL"
+                    },
+                    {
+                        "comment": "output the running average of the peak forces",
+                        "propertyOrder": 22
+                    }
+                ]
+            },
+            "USEMAPPING": true
+        },
+        "ADS.PLC1.MAIN.machineLoadCell.fRunningAvgSum": {
+            "ACCESS": 3,
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "MAPPING": "PLC1::MAIN::machineLoadCell::fRunningAvgSum",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/LREAL"
+                    },
+                    {
+                        "comment": "sum of running average of peak force",
+                        "propertyOrder": 33
+                    }
+                ]
+            },
+            "USEMAPPING": true
+        },
         "ADS.PLC1.MAIN.machineLoadCell.nCycleCount": {
             "ACCESS": 3,
             "DOMAIN": "ADS",
@@ -1451,7 +1612,7 @@
                     },
                     {
                         "comment": "completed fatigue cycles",
-                        "propertyOrder": 18
+                        "propertyOrder": 20
                     }
                 ]
             },
@@ -1480,7 +1641,31 @@
             "DYNAMIC": true,
             "MAPPING": "PLC1::MAIN::sStateDesc",
             "SCHEMA": {
-                "$ref": "tchmi:general#/definitions/STRING%2880%29"
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/STRING%2880%29"
+                    },
+                    {
+                        "comment": "description of state, used to display on HMI"
+                    }
+                ]
+            },
+            "USEMAPPING": true
+        },
+        "ADS.PLC1.MAIN.sStateErrorDesc": {
+            "ACCESS": 3,
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "MAPPING": "PLC1::MAIN::sStateErrorDesc",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/STRING%2880%29"
+                    },
+                    {
+                        "comment": "description of error encountered in iState"
+                    }
+                ]
             },
             "USEMAPPING": true
         },
@@ -1496,7 +1681,58 @@
                     },
                     {
                         "comment": "stiffness reduction in percent",
-                        "propertyOrder": 8
+                        "propertyOrder": 9
+                    }
+                ]
+            },
+            "USEMAPPING": true
+        },
+        "ADS.PLC1.prg_HMI.bForceValid": {
+            "ACCESS": 3,
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "MAPPING": "PLC1::prg_HMI::bForceValid",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    {
+                        "comment": "TRUE if the entered force is valid"
+                    }
+                ]
+            },
+            "USEMAPPING": true
+        },
+        "ADS.PLC1.prg_HMI.bFreqValid": {
+            "ACCESS": 3,
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "MAPPING": "PLC1::prg_HMI::bFreqValid",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    {
+                        "comment": "TRUE if the entered frequency is valid"
+                    }
+                ]
+            },
+            "USEMAPPING": true
+        },
+        "ADS.PLC1.prg_HMI.bTempValid": {
+            "ACCESS": 3,
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "MAPPING": "PLC1::prg_HMI::bTempValid",
+            "SCHEMA": {
+                "allOf": [
+                    {
+                        "$ref": "tchmi:general#/definitions/BOOL"
+                    },
+                    {
+                        "comment": "TRUE if the entered max temperature is valid"
                     }
                 ]
             },
@@ -3978,8 +4214,7 @@
                                         ],
                                         "type": "object"
                                     },
-                                    "type": "array",
-                                    "uniqueItems": true
+                                    "type": "array"
                                 }
                             },
                             "required": [
@@ -4068,8 +4303,6 @@
                                     "type": "string"
                                 },
                                 "displayWidth": {
-                                    "description": "Display width of the TrendLineChart in pixels.",
-                                    "maximum": 10240.0,
                                     "minimum": 2.0,
                                     "type": "number"
                                 },
@@ -4093,8 +4326,7 @@
                                         ],
                                         "type": "object"
                                     },
-                                    "type": "array",
-                                    "uniqueItems": true
+                                    "type": "array"
                                 }
                             },
                             "required": [
@@ -4159,8 +4391,7 @@
                                 ],
                                 "type": "object"
                             },
-                            "type": "array",
-                            "uniqueItems": true
+                            "type": "array"
                         }
                     },
                     "required": [
@@ -4888,9 +5119,7 @@
             "FILEACCESS": 3,
             "FILES": {},
             "SYMBOLACCESS": 3,
-            "SYMBOLS": {
-                "TcHmiSqliteHistorize.DeleteDatabaseEntries": 3
-            }
+            "SYMBOLS": {}
         },
         "__SystemGuests": {
             "ENABLED": true,
@@ -4935,6 +5164,7 @@
                 "ADS.AdsSyncReadStateReq": 3,
                 "ADS.CheckLicense": 3,
                 "ADS.Diagnostics": 3,
+                "ADS.PLC1.GVL_HMI.bParamsValid": 3,
                 "ADS.PLC1.GVL_HMI.bThicknessValid": 3,
                 "ADS.PLC1.GVL_HMI.fActiveMaxForce": 3,
                 "ADS.PLC1.GVL_HMI.fActiveMaxFreq": 3,
@@ -4945,19 +5175,21 @@
                 "ADS.PLC1.GVL_HMI.fDesSpecThickness": 3,
                 "ADS.PLC1.GVL_HMI.fMaxSpecTempSetPoint": 3,
                 "ADS.PLC1.GVL_HMI.fTestingFreqSetPoint": 3,
-                "ADS.PLC1.GVL_HMI.iDesFrequency": 3,
+                "ADS.PLC1.GVL_HMI.fValidSpecThickness": 3,
                 "ADS.PLC1.GVL_HMI.iDesStiffnessReduction": 3,
                 "ADS.PLC1.GVL_HMI.iDesTestingForce": 3,
                 "ADS.PLC1.GVL_HMI.iTestingForceSetPoint": 3,
-                "ADS.PLC1.GVL_HMI.iTestingFreqSetPoint": 3,
                 "ADS.PLC1.GVL_HMI.iTestingStiffnessRed": 3,
                 "ADS.PLC1.GVL_HMI.sValidationMsg": 3,
-                "ADS.PLC1.GVL_Homing.ToggleSwitch_Cali": 3,
                 "ADS.PLC1.GVL_MainMotor.fActualTorqueRaw": 3,
                 "ADS.PLC1.GVL_MainMotor.fAvgTorque": 3,
+                "ADS.PLC1.GVL_Safety.bEmergencyStopBtn": 3,
+                "ADS.PLC1.GVL_Safety.bSafetySwitch": 3,
                 "ADS.PLC1.MAIN.IRSensor.rSpecTemperature": 3,
                 "ADS.PLC1.MAIN.IRSensor.rStartTempValue": 3,
                 "ADS.PLC1.MAIN.bConfirmAbortedBtn": 3,
+                "ADS.PLC1.MAIN.bCounting": 3,
+                "ADS.PLC1.MAIN.bEStopBtnPress": 3,
                 "ADS.PLC1.MAIN.bResetErrorsBtn": 3,
                 "ADS.PLC1.MAIN.bRunTest": 3,
                 "ADS.PLC1.MAIN.bShowRemovePopUp": 3,
@@ -4967,19 +5199,28 @@
                 "ADS.PLC1.MAIN.bSpecMountConfBtn": 3,
                 "ADS.PLC1.MAIN.bSpecMountLidOpen": 3,
                 "ADS.PLC1.MAIN.bSpecRemovedBtn": 3,
+                "ADS.PLC1.MAIN.bSpecimenMounted": 3,
+                "ADS.PLC1.MAIN.bSpecimenOverheated": 3,
                 "ADS.PLC1.MAIN.bStartTestBtn": 3,
                 "ADS.PLC1.MAIN.bStopTestBtn": 3,
+                "ADS.PLC1.MAIN.bTestAbort": 3,
+                "ADS.PLC1.MAIN.bTestDone": 3,
+                "ADS.PLC1.MAIN.fCurrentForce": 3,
                 "ADS.PLC1.MAIN.fRunningForceAvg": 3,
                 "ADS.PLC1.MAIN.fbDataLogging.bFileIsOpen": 3,
-                "ADS.PLC1.MAIN.iDesiredCycles": 3,
-                "ADS.PLC1.MAIN.iDesiredFrequency": 3,
-                "ADS.PLC1.MAIN.iHeartbeat": 3,
-                "ADS.PLC1.MAIN.iRemainingTime": 3,
+                "ADS.PLC1.MAIN.iState": 3,
                 "ADS.PLC1.MAIN.machineLoadCell.fActualLoad": 3,
+                "ADS.PLC1.MAIN.machineLoadCell.fFilteredLoad": 3,
+                "ADS.PLC1.MAIN.machineLoadCell.fRunningAvgPeak": 3,
+                "ADS.PLC1.MAIN.machineLoadCell.fRunningAvgSum": 3,
                 "ADS.PLC1.MAIN.machineLoadCell.nCycleCount": 3,
                 "ADS.PLC1.MAIN.sAbortReasonDesc": 3,
                 "ADS.PLC1.MAIN.sStateDesc": 3,
+                "ADS.PLC1.MAIN.sStateErrorDesc": 3,
                 "ADS.PLC1.MAIN.stiffnessCalc.k_redPct": 3,
+                "ADS.PLC1.prg_HMI.bForceValid": 3,
+                "ADS.PLC1.prg_HMI.bFreqValid": 3,
+                "ADS.PLC1.prg_HMI.bTempValid": 3,
                 "ChangeUserSettings": 3,
                 "ConfirmAlarm": 3,
                 "CreateEvent": 3,
@@ -5005,6 +5246,7 @@
                 "Logout": 3,
                 "SetLocale": 3,
                 "SubscribeEvents": 3,
+                "TcHmiSqliteHistorize.DeleteDatabaseEntries": 3,
                 "TcHmiSqliteHistorize.Diagnostics": 3,
                 "TcHmiSqliteHistorize.GetTrendLineData": 3,
                 "TcHmiSqliteHistorize.GetTrendLineWindow": 3,

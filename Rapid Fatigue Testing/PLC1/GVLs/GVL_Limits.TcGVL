@@ -41,24 +41,24 @@ VAR_GLOBAL CONSTANT
 	NUM_THICKNESS		: INT := 18; // number of specimen thicknesses
 	
 	arrTestLimits : ARRAY[1..NUM_THICKNESS] OF ST_TestLimits := [
-		(fSpecThickness := 0.3, fMinTestingFreq := 1.5, fMaxTestingFreq := 20.08, fMinTestingForce := 1.0, fMaxTestingForce := 150.0),
-		(fSpecThickness := 0.4, fMinTestingFreq := 2.17, fMaxTestingFreq := 25.25, fMinTestingForce := 1.0, fMaxTestingForce := 150.0),
-		(fSpecThickness := 0.5, fMinTestingFreq := 2.67, fMaxTestingFreq := 29.83, fMinTestingForce := 1.0, fMaxTestingForce := 150.0),
-		(fSpecThickness := 0.6, fMinTestingFreq := 2.5, fMaxTestingFreq := 24.75, fMinTestingForce := 1.0, fMaxTestingForce := 150.0),
-		(fSpecThickness := 0.7, fMinTestingFreq := 3.0, fMaxTestingFreq := 27.67, fMinTestingForce := 1.0, fMaxTestingForce := 150.0),
-		(fSpecThickness := 0.8, fMinTestingFreq := 3.5, fMaxTestingFreq := 30.42, fMinTestingForce := 1.0, fMaxTestingForce := 150.0),
-		(fSpecThickness := 0.9, fMinTestingFreq := 4.0, fMaxTestingFreq := 32.83, fMinTestingForce := 1.0, fMaxTestingForce := 150.0),
-		(fSpecThickness := 1.0, fMinTestingFreq := 3.67, fMaxTestingFreq := 27.78, fMinTestingForce := 1.0, fMaxTestingForce := 150.0),
-		(fSpecThickness := 1.1, fMinTestingFreq := 4.0, fMaxTestingFreq := 29.58, fMinTestingForce := 1.0, fMaxTestingForce := 150.0),
-		(fSpecThickness := 1.2, fMinTestingFreq := 4.33, fMaxTestingFreq := 31.42, fMinTestingForce := 1.0, fMaxTestingForce := 150.0),
-		(fSpecThickness := 1.3, fMinTestingFreq := 4.67, fMaxTestingFreq := 33.17, fMinTestingForce := 1.0, fMaxTestingForce := 150.0),
-		(fSpecThickness := 1.4, fMinTestingFreq := 5.0, fMaxTestingFreq := 34.75, fMinTestingForce := 1.0, fMaxTestingForce := 150.0),
-		(fSpecThickness := 1.5, fMinTestingFreq := 5.33, fMaxTestingFreq := 36.33, fMinTestingForce := 1.0, fMaxTestingForce := 150.0),
-		(fSpecThickness := 1.6, fMinTestingFreq := 5.67, fMaxTestingFreq := 37.83, fMinTestingForce := 1.0, fMaxTestingForce := 150.0),
-		(fSpecThickness := 1.7, fMinTestingFreq := 6.0, fMaxTestingFreq := 39.25, fMinTestingForce := 1.0, fMaxTestingForce := 150.0),
-		(fSpecThickness := 1.8, fMinTestingFreq := 6.5, fMaxTestingFreq := 40.67, fMinTestingForce := 1.0, fMaxTestingForce := 150.0),
-		(fSpecThickness := 1.9, fMinTestingFreq := 7.0, fMaxTestingFreq := 42.0, fMinTestingForce := 1.0, fMaxTestingForce := 150.0),
-		(fSpecThickness := 2.0, fMinTestingFreq := 7.5, fMaxTestingFreq := 43.33, fMinTestingForce := 1.0, fMaxTestingForce := 150.0)
+		(fSpecThickness := 0.3, fMinTestingFreq := 1.0, fMaxTestingFreq := 20.0, fMinTestingForce := 1.0, fMaxTestingForce := 76.0),
+		(fSpecThickness := 0.4, fMinTestingFreq := 1.0, fMaxTestingFreq := 20.0, fMinTestingForce := 1.0, fMaxTestingForce := 76.0),
+		(fSpecThickness := 0.5, fMinTestingFreq := 1.0, fMaxTestingFreq := 20.0, fMinTestingForce := 1.0, fMaxTestingForce := 76.0),
+		(fSpecThickness := 0.6, fMinTestingFreq := 1.0, fMaxTestingFreq := 20.0, fMinTestingForce := 1.0, fMaxTestingForce := 76.0),
+		(fSpecThickness := 0.7, fMinTestingFreq := 1.0, fMaxTestingFreq := 20.0, fMinTestingForce := 1.0, fMaxTestingForce := 76.0),
+		(fSpecThickness := 0.8, fMinTestingFreq := 1.0, fMaxTestingFreq := 20.0, fMinTestingForce := 1.0, fMaxTestingForce := 76.0),
+		(fSpecThickness := 0.9, fMinTestingFreq := 1.0, fMaxTestingFreq := 20.0, fMinTestingForce := 1.0, fMaxTestingForce := 76.0),
+		(fSpecThickness := 1.0, fMinTestingFreq := 1.0, fMaxTestingFreq := 20.0, fMinTestingForce := 1.0, fMaxTestingForce := 76.0),
+		(fSpecThickness := 1.1, fMinTestingFreq := 1.0, fMaxTestingFreq := 20.0, fMinTestingForce := 1.0, fMaxTestingForce := 76.0),
+		(fSpecThickness := 1.2, fMinTestingFreq := 1.0, fMaxTestingFreq := 20.0, fMinTestingForce := 1.0, fMaxTestingForce := 76.0),
+		(fSpecThickness := 1.3, fMinTestingFreq := 1.0, fMaxTestingFreq := 20.0, fMinTestingForce := 1.0, fMaxTestingForce := 76.0),
+		(fSpecThickness := 1.4, fMinTestingFreq := 1.0, fMaxTestingFreq := 20.0, fMinTestingForce := 1.0, fMaxTestingForce := 76.0),
+		(fSpecThickness := 1.5, fMinTestingFreq := 1.0, fMaxTestingFreq := 20.0, fMinTestingForce := 1.0, fMaxTestingForce := 76.0),
+		(fSpecThickness := 1.6, fMinTestingFreq := 1.0, fMaxTestingFreq := 20.0, fMinTestingForce := 1.0, fMaxTestingForce := 76.0),
+		(fSpecThickness := 1.7, fMinTestingFreq := 1.0, fMaxTestingFreq := 20.0, fMinTestingForce := 1.0, fMaxTestingForce := 76.0),
+		(fSpecThickness := 1.8, fMinTestingFreq := 1.0, fMaxTestingFreq := 20.0, fMinTestingForce := 1.0, fMaxTestingForce := 76.0),
+		(fSpecThickness := 1.9, fMinTestingFreq := 1.0, fMaxTestingFreq := 20.0, fMinTestingForce := 1.0, fMaxTestingForce := 76.0),
+		(fSpecThickness := 2.0, fMinTestingFreq := 1.0, fMaxTestingFreq := 20.0, fMinTestingForce := 1.0, fMaxTestingForce := 76.0)
 	];
 	
 END_VAR

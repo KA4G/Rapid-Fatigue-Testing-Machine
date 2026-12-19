@@ -1881,7 +1881,7 @@ External Setpoint Generation:
 		</Motion>
 		<Plc>
 			<Project GUID="{BCCF3383-5D20-4151-A141-2E46A14E0592}" Name="PLC1" PrjFilePath="PLC1\PLC1.plcproj" TmcFilePath="PLC1\PLC1.tmc" ReloadTmc="true" AmsPort="851" FileArchiveSettings="#x000e" SymbolicMapping="true">
-				<Instance Id="#x08502000" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcHash="{8CAC6896-7710-1636-4B6F-D0264C15E36E}" TmcPath="PLC1\PLC1.tmc">
+				<Instance Id="#x08502000" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcHash="{7C471C3A-822D-82A0-3200-6169A1D7E2C4}" TmcPath="PLC1\PLC1.tmc">
 					<Name>PLC1 Instance</Name>
 					<CLSID ClassFactory="TcPlc30">{08500001-0000-0000-F000-000000000064}</CLSID>
 					<Vars VarGrpType="2" AreaNo="1">
@@ -1919,6 +1919,41 @@ External Setpoint Generation:
 							<Type GUID="{25521FAA-EA5F-4C7F-8864-BBCCDACD2E98}" Namespace="MC">NCTOPLC_AXIS_REF</Type>
 						</Var>
 						<Var>
+							<Name>GVL_StepperCtrl.bHomingSwitch</Name>
+							<Comment><![CDATA[ homing limit switch]]></Comment>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_MainMotor.bProxSensorError</Name>
+							<Comment><![CDATA[ error flag for proximity sensor]]></Comment>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_MainMotor.nProxSensorRaw</Name>
+							<Comment><![CDATA[ homing sensor for main axis]]></Comment>
+							<Type>INT</Type>
+						</Var>
+						<Var>
+							<Name>GVL_MainMotor.fActualTorqueRaw</Name>
+							<Comment><![CDATA[ actual torque reading from motor in N*m]]></Comment>
+							<Type>REAL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_LoadCell.nTerminalUDiff</Name>
+							<Comment><![CDATA[ UDiff reading from terminal]]></Comment>
+							<Type>DINT</Type>
+						</Var>
+						<Var>
+							<Name>GVL_LoadCell.nTerminalURef</Name>
+							<Comment><![CDATA[ URef reading from terminal]]></Comment>
+							<Type>DINT</Type>
+						</Var>
+						<Var>
+							<Name>GVL_LoadCell.bTerminalError</Name>
+							<Comment><![CDATA[ terminal error detection]]></Comment>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
 							<Name>GVL_EL7047.xReady</Name>
 							<Comment><![CDATA[ VARIABLES FROM EL7047 TO PLC]]></Comment>
 							<Type>BOOL</Type>
@@ -1940,43 +1975,18 @@ External Setpoint Generation:
 							<Type>BOOL</Type>
 						</Var>
 						<Var>
-							<Name>GVL_EL7047.xEncValue</Name>
-							<Comment><![CDATA[ raw encoder value]]></Comment>
-							<Type>UDINT</Type>
-						</Var>
-						<Var>
 							<Name>GVL_IRSensor.bIRHardwareAlarm</Name>
 							<Comment><![CDATA[ error signal from IR sensor]]></Comment>
 							<Type>BOOL</Type>
 						</Var>
 						<Var>
+							<Name>GVL_EL7047.xEncValue</Name>
+							<Comment><![CDATA[ raw encoder value]]></Comment>
+							<Type>UDINT</Type>
+						</Var>
+						<Var>
 							<Name>GVL_IRSensor.iIRRawValue</Name>
 							<Comment><![CDATA[ raw analog signal from IR sensor]]></Comment>
-							<Type>INT</Type>
-						</Var>
-						<Var>
-							<Name>GVL_LoadCell.bTerminalError</Name>
-							<Comment><![CDATA[ terminal error detection]]></Comment>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_LoadCell.nTerminalUDiff</Name>
-							<Comment><![CDATA[ UDiff reading from terminal]]></Comment>
-							<Type>DINT</Type>
-						</Var>
-						<Var>
-							<Name>GVL_LoadCell.nTerminalURef</Name>
-							<Comment><![CDATA[ URef reading from terminal]]></Comment>
-							<Type>DINT</Type>
-						</Var>
-						<Var>
-							<Name>GVL_MainMotor.bProxSensorError</Name>
-							<Comment><![CDATA[ error flag for proximity sensor]]></Comment>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_MainMotor.nProxSensorRaw</Name>
-							<Comment><![CDATA[ homing sensor for main axis]]></Comment>
 							<Type>INT</Type>
 						</Var>
 						<Var>
@@ -1987,16 +1997,6 @@ External Setpoint Generation:
 						<Var>
 							<Name>GVL_Safety.bSafetySwitch</Name>
 							<Comment><![CDATA[ switch for controlling if the protective guard is lowered]]></Comment>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_MainMotor.fActualTorqueRaw</Name>
-							<Comment><![CDATA[ actual torque reading from motor in N*m]]></Comment>
-							<Type>REAL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_StepperCtrl.bHomingSwitch</Name>
-							<Comment><![CDATA[ homing limit switch]]></Comment>
 							<Type>BOOL</Type>
 						</Var>
 					</Vars>
@@ -3256,6 +3256,24 @@ Bit1: Value bigger/equal Limit2]]></Comment>
 								<SafetyDeviceName>AX8911 2 Axis (0002-8206)</SafetyDeviceName>
 								<SafetySoftwareVersion>03 (V01.13)</SafetySoftwareVersion>
 								<HasDualUseInfo>true</HasDualUseInfo>
+								<WatchLog UpdateIntervalInMs="500">
+									<WatchLogItem>
+										<WatchLogParaCoE Index="4120" SubIndex="2"/>
+										<Alias>Type</Alias>
+									</WatchLogItem>
+									<WatchLogItem>
+										<WatchLogParaCoE Index="4120" SubIndex="4"/>
+										<Alias>Serial Nr</Alias>
+									</WatchLogItem>
+									<WatchLogItem>
+										<WatchLogParaCoE Index="4322" SubIndex="1"/>
+										<Alias>BIC</Alias>
+									</WatchLogItem>
+									<WatchLogItem>
+										<WatchLogParaCoE Index="4106" SubIndex="0"/>
+										<Alias>Firmware version</Alias>
+									</WatchLogItem>
+								</WatchLog>
 								<Inverter>
 									<Device>
 										<Name>DMInverterTypeDevice</Name>
@@ -3280,6 +3298,30 @@ Bit1: Value bigger/equal Limit2]]></Comment>
 											<NcItemPathName AxisType="1">TINC^NC-Task 1 SAF^Axes^Main axis</NcItemPathName>
 										</TcLink>
 										<SelectedModifyOptPDOsMode>0</SelectedModifyOptPDOsMode>
+										<Modulo>
+											<Name>ControllerModuloType</Name>
+											<ProjectGUID>00000000-0000-0000-0000-000000000000</ProjectGUID>
+											<Parameter>
+												<PropertyName>Modulo_IsOn</PropertyName>
+												<Value>0</Value>
+											</Parameter>
+											<Parameter>
+												<PropertyName>Modulo_DataStorage</PropertyName>
+												<Value>0</Value>
+											</Parameter>
+											<Parameter>
+												<PropertyName>Modulo_Value</PropertyName>
+												<Value>4294967296</Value>
+											</Parameter>
+											<Parameter>
+												<PropertyName>Modulo_MinPositionRange</PropertyName>
+												<Value>-2147483648</Value>
+											</Parameter>
+											<Parameter>
+												<PropertyName>Modulo_MaxPositionRange</PropertyName>
+												<Value>2147483647</Value>
+											</Parameter>
+										</Modulo>
 										<Block Id="0">
 											<Motor IsManualInput="false" IsManualMFiInput="false" DataSource="1">
 												<DatabaseType>
@@ -3977,15 +4019,37 @@ Bit1: Value bigger/equal Limit2]]></Comment>
 												</Parameter>
 												<Parameter>
 													<PropertyName>MaxApplicationTorqueForce</PropertyName>
-													<Value>2.74</Value>
+													<Value>6.85</Value>
 												</Parameter>
 												<Parameter>
 													<PropertyName>MaxApplicationSpeed</PropertyName>
-													<Value>1047.1975511966</Value>
+													<Value>895.35391</Value>
 												</Parameter>
 											</Load>
 											<Controller/>
 										</Block>
+										<WatchLog ChnId="0" UpdateIntervalInMs="500">
+											<WatchLogItem>
+												<WatchLogParaCoE Index="12992" SubIndex="1"/>
+												<Alias>Motor type</Alias>
+											</WatchLogItem>
+											<WatchLogItem>
+												<WatchLogParaCoE Index="12993" SubIndex="6"/>
+												<Alias>Motor temperature</Alias>
+											</WatchLogItem>
+											<WatchLogItem>
+												<WatchLogParaCoE Index="24831"/>
+												<Alias>Velocity command</Alias>
+											</WatchLogItem>
+											<WatchLogItem>
+												<WatchLogParaCoE Index="24684"/>
+												<Alias>Actual velocity</Alias>
+											</WatchLogItem>
+											<WatchLogItem>
+												<WatchLogParaCoE Index="24676"/>
+												<Alias>Actual position</Alias>
+											</WatchLogItem>
+										</WatchLog>
 									</Channel>
 									<Channel ChnId="1">
 										<TcLink>
@@ -5518,11 +5582,11 @@ Bit1: Value bigger/equal Limit2]]></Comment>
 							</SlotGroupData>
 						</EtherCAT>
 					</Box>
-					<Box Id="8" BoxType="9099" BoxFlags="#x00000020">
+					<Box Id="8" Disabled="true" BoxType="9099" BoxFlags="#x00000020">
 						<Name>Drive 8 (AX8206-0100-0105)</Name>
 						<ImageId>1006</ImageId>
 						<Xml>
-							<TcDMDrive>
+							<TcDMDrive Disabled="true">
 								<SortId>1</SortId>
 								<DriveModuleType>6</DriveModuleType>
 								<TcLink ProtocalType="10">
@@ -7005,7 +7069,6 @@ Bit1: Value bigger/equal Limit2]]></Comment>
 		<MappingInfo Identifier="{08502001-0010-0304-0020-500810000403}" Id="#x02030030" Watchdog="00000000000000000000000000000000"/>
 		<MappingInfo Identifier="{05000010-2001-0850-3000-040300205008}" Id="#x02030070" Watchdog="0a000000040000000400000004000000"/>
 		<MappingInfo Identifier="{03040010-0010-0304-1000-040310000403}" Id="#x02030040" Watchdog="04000000040000000400000004000000"/>
-		<MappingInfo Identifier="{03040010-0040-0304-1000-040340000403}" Id="#x02030020" Watchdog="0a000000040000000400000004000000"/>
 		<OwnerA Name="TIID^CX9240">
 			<OwnerB Name="TIID^CX9240^Term 6 (AX8620-0000-0103)">
 				<Link VarA="Term 6 (AX8620-0000-0103)^Drive 7 (AX8206-0100-0105)^Device^DeviceMain Outputs^Power supply controlword" VarB="PSM Controlword for axis^Controlword for axis"/>

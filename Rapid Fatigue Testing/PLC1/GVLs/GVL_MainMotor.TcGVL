@@ -19,6 +19,8 @@ VAR_GLOBAL
 	fAvgTorque					: LREAL := 0.0;
 	fTorqueAlpha				: LREAL := 0.05; // alpha smoothing, between 0.0 and 1.0
 	
+	fMainJogVel			: LREAL := 0.1; // velocity for the main drive to jog back to zero force on the load cell
+	
 END_VAR]]></Declaration>
   </GVL>
 </TcPlcObject>

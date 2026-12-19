@@ -16,8 +16,8 @@ VAR_GLOBAL
 	
 // PI controller related variables
 	fKp 			: LREAL := 366.7; 	// proportional gain K_p for controller
-	fTi				: LREAL := 1.0; 	// integral time in seconds
-	fTt				: LREAL := 1.0;		// tracking time in seconds
+	fTi				: LREAL := 0.0; 	// integral time in seconds
+	fTt				: LREAL := 0.0;		// tracking time in seconds
 	fCycleTime 		: LREAL := 0.005;	// cycle time for PLC in seconds, 5 ms
 	iMaxVelocity 	: INT := 6000;		// max safe velocity for stepper motor
 

@@ -11,6 +11,7 @@ VAR_INPUT
 	fForceN				: LREAL;		// force in Newton
 	fStiffRedPct		: LREAL;		// stiffness reduction in percent
 	nCycleCount			: UDINT;		// completed fatigue cycles
+	fFilteredForce		: LREAL;		// filtered force in Newton
 
 END_VAR
 
@@ -104,7 +105,7 @@ CASE iLogState OF
 		ELSE
 			hFile		:= fbFileOpen.hFile; // assign ID to currently open file
 			bFileIsOpen	:= TRUE;
-			sLine		:= 'Time [s];Force [N]; Stiffness Reduction [%]; Cycle no.$N';
+			sLine		:= 'Time [s];Force [N]; Force (filtered) [N];Stiffness Reduction [%]; Cycle no.$N';
 			fbFilePuts(bExecute := FALSE);
 			iLogState	:= 20; // go to state 20 to write header to file
 		END_IF
@@ -141,6 +142,7 @@ CASE iLogState OF
 	IF bLoggingTrigger AND (nRowCount < iMaxRows) THEN
 		aRows[nRowCount].fElapsedSec	:= DINT_TO_LREAL(TIME_TO_DINT(TIME() - tStartTime)) / LREAL#1000.0;
 		aRows[nRowCount].fForceN		:= fForceN;
+		aRows[nRowCount].fFilteredForce	:= fFilteredForce;
 		aRows[nRowCount].fStiffRedPct	:= fStiffRedPct;
 		aRows[nRowCount].nCycleCount	:= nCycleCount;
 		nRowCount						:= nRowCount + 1;
@@ -154,6 +156,8 @@ CASE iLogState OF
 		FOR nIndex := 0 TO nBatchCount - 1 DO
 			sRowString	:= CONCAT(LREAL_TO_FMTSTR(aRows[nFlushIndex + nIndex].fElapsedSec, 3, TRUE), ';'); // converting LREAL to formatted string FMTSTR with 3 decimals
 			sRowString	:= CONCAT(sRowString, LREAL_TO_FMTSTR(aRows[nFlushIndex + nIndex].fForceN, 3, TRUE));
+			sRowString	:= CONCAT(sRowString, ';');
+			sRowString	:= CONCAT(sRowString, LREAL_TO_FMTSTR(aRows[nFlushIndex + nIndex].fFilteredForce, 3, TRUE));
 			sRowString	:= CONCAT(sRowString, ';');
 			sRowString	:= CONCAT(sRowString, LREAL_TO_FMTSTR(aRows[nFlushIndex + nIndex].fStiffRedPct, 3, TRUE));
 			sRowString	:= CONCAT(sRowString, ';');
@@ -183,6 +187,7 @@ CASE iLogState OF
 	IF bTriggerEdge AND (nRowCount < iMaxRows) THEN
 		aRows[nRowCount].fElapsedSec	:= DINT_TO_LREAL(TIME_TO_DINT(TIME() - tStartTime)) / LREAL#1000.0;
 		aRows[nRowCount].fForceN		:= fForceN;
+		aRows[nRowCount].fFilteredForce	:= fFilteredForce;
 		aRows[nRowCount].fStiffRedPct	:= fStiffRedPct;
 		aRows[nRowCount].nCycleCount	:= nCycleCount;
 		nRowCount						:= nRowCount + 1;

@@ -1,7 +1,7 @@
 {
     "ENABLE_TWO_FACTOR_AUTHENTICATION": 0,
     "EXCLUDE_SYSTEM_ADMINISTRATOR_FROM_LOCKOUT": false,
-    "HASH_ITERATIONS": 886524,
+    "HASH_ITERATIONS": 302626,
     "MAX_INVALID_LOGIN_ATTEMPTS": 0,
     "PASSWORD_BLACKLIST": "",
     "PASSWORD_ENABLE_AGING": false,
@@ -23,8 +23,13 @@
             "SECRET": {
                 "algorithm": 0,
                 "configuration": 0,
+                "iterations": 0,
                 "iv": "",
-                "value": ""
+                "memoryCost": 0,
+                "parallelism": 0,
+                "salt": "",
+                "value": "",
+                "version": 1
             },
             "TWO_FACTOR_AUTHENTICATION_ENABLED": false
         },
@@ -41,8 +46,13 @@
             "SECRET": {
                 "algorithm": 0,
                 "configuration": 0,
+                "iterations": 0,
                 "iv": "",
-                "value": ""
+                "memoryCost": 0,
+                "parallelism": 0,
+                "salt": "",
+                "value": "",
+                "version": 1
             },
             "TWO_FACTOR_AUTHENTICATION_ENABLED": false
         },
@@ -59,8 +69,13 @@
             "SECRET": {
                 "algorithm": 0,
                 "configuration": 0,
+                "iterations": 0,
                 "iv": "",
-                "value": ""
+                "memoryCost": 0,
+                "parallelism": 0,
+                "salt": "",
+                "value": "",
+                "version": 1
             },
             "TWO_FACTOR_AUTHENTICATION_ENABLED": false
         }
